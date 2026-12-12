@@ -1,4 +1,4 @@
-const CACHE_NAME = "goldenhour-v3";
+const CACHE_NAME = "goldenhour-cybershade-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   // Never cache serverless AI proxy calls
-  if (url.pathname.startsWith("/.netlify/functions/")) return;
+  if (url.pathname.startsWith("/.netlify/functions/") || url.pathname.startsWith("/api/")) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) =>
