@@ -1,0 +1,17 @@
+cd C:\junaid\goldenhour
+
+@"
+{
+  "name": "goldenhour",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
+"@ | Set-Content -Path "package.json" -Encoding UTF8
+
+git add server.js package.json
+git commit -m "Add Node server.js for Render deployment with Gemini proxy"
+git push origin main
