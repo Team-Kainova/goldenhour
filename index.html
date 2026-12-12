@@ -1,0 +1,2138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#120301" />`n<link rel="manifest" href="./manifest.json" />
+<meta name="description" content="GoldenHour â€” Privacy-first Indian cybercrime response & pre-payment scam checker. Works offline." />
+<title>GoldenHour â€” First-Hour Cyber Scam Response</title>
+<style>
+  :root {
+    /* GuardianOS Warm Obsidian & Liquid Ember Glass Palette */
+    --bg: #120301;
+    --bg-elevated: #1b0905;
+    --surface: rgba(34, 13, 8, 0.78);
+    --surface-solid: #1e0b07;
+    --surface-2: rgba(48, 19, 12, 0.86);
+    --surface-input: rgba(18, 5, 2, 0.88);
+    --border: rgba(232, 192, 155, 0.16);
+    --border-strong: rgba(255, 206, 168, 0.34);
+
+    --ember: #C93809;
+    --ember-bright: #FF6B2B;
+    --ember-hover: #A32C09;
+    --ember-deep: #641707;
+    --sand: #E8C09B;
+
+    --text: #FAF4EE;
+    --text-soft: #DFCBBF;
+    --muted: #B29687;
+
+    --danger: #F04438;
+    --danger-bg: rgba(240, 68, 56, 0.16);
+    --danger-border: rgba(240, 68, 56, 0.45);
+    --safe: #12B76A;
+    --safe-bg: rgba(18, 183, 106, 0.14);
+    --safe-border: rgba(18, 183, 106, 0.42);
+    --warn-bg: rgba(245, 158, 11, 0.15);
+    --warn-border: rgba(245, 158, 11, 0.46);
+
+    --radius-sm: 12px;
+    --radius: 18px;
+    --radius-lg: 24px;
+    --font-scale: 1;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body.senior-mode {
+    --font-scale: 1.22;
+    --bg: #0c0201;
+    --border: rgba(232, 192, 155, 0.36);
+    --muted: #d6c0b3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", "Noto Sans Kannada", "Tunga", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(920px 540px at 88% -8%, rgba(235, 76, 20, 0.28), transparent 60%),
+      radial-gradient(640px 440px at 0% 24%, rgba(116, 28, 8, 0.34), transparent 60%),
+      radial-gradient(500px 380px at 50% 100%, rgba(201, 56, 9, 0.14), transparent 65%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.6;
+    min-height: 100dvh;
+    padding-bottom: 104px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--sand); text-underline-offset: 3px; transition: color 0.15s ease; }
+  a:hover { color: #fff; }
+  button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+
+  .ico {
+    width: 18px; height: 18px; flex-shrink: 0;
+    stroke: currentColor; fill: none; stroke-width: 1.85;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* â”€â”€ 3D Amber Liquid-Glass Prism Tiles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .prism-tile {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(90% 90% at 25% 15%, rgba(255, 205, 160, 0.3), transparent 60%),
+      linear-gradient(145deg, rgba(220, 68, 16, 0.34), rgba(28, 10, 6, 0.8));
+    border: 1px solid rgba(255, 214, 180, 0.32);
+    box-shadow:
+      0 8px 22px rgba(0, 0, 0, 0.44),
+      0 0 24px rgba(235, 76, 20, 0.22),
+      inset 0 1px 0 rgba(255, 240, 226, 0.38),
+      inset 0 -1px 0 rgba(201, 56, 9, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .prism-tile svg { width: 28px; height: 28px; filter: drop-shadow(0 4px 8px rgba(201, 56, 9, 0.5)); }
+
+  .prism-hero-stage {
+    width: 80px; height: 80px; border-radius: 22px; flex-shrink: 0;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(100% 100% at 25% 15%, rgba(255, 232, 210, 0.42), transparent 60%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(18, 3, 1, 0.34));
+    border: 1px solid rgba(255, 232, 212, 0.48);
+    box-shadow:
+      0 18px 36px rgba(18, 3, 1, 0.45),
+      0 0 32px rgba(255, 120, 56, 0.26),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+      inset 0 -2px 8px rgba(100, 23, 7, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .prism-hero-stage svg { width: 54px; height: 54px; filter: drop-shadow(0 8px 16px rgba(18, 3, 1, 0.45)); }
+
+  .prism-mini {
+    width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(85% 85% at 25% 15%, rgba(255, 200, 152, 0.26), transparent 60%),
+      linear-gradient(145deg, rgba(201, 56, 9, 0.28), rgba(18, 3, 1, 0.68));
+    border: 1px solid rgba(255, 208, 170, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 238, 222, 0.32), 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .prism-mini svg { width: 22px; height: 22px; filter: drop-shadow(0 3px 6px rgba(201, 56, 9, 0.45)); }
+
+  /* â”€â”€ Sticky Glass Top Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .top-bar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(18, 3, 1, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .top-inner {
+    max-width: 760px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 1.1rem; letter-spacing: -0.025em;
+    background: none; border: none; cursor: pointer; color: var(--text); min-height: 44px;
+  }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 10px;
+    background:
+      radial-gradient(80% 80% at 25% 20%, rgba(255, 214, 180, 0.5), transparent 60%),
+      linear-gradient(140deg, var(--ember-bright), var(--ember-deep));
+    border: 1px solid rgba(255, 224, 198, 0.48);
+    display: grid; place-items: center;
+    box-shadow: 0 4px 16px rgba(235, 76, 20, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .brand-mark svg { width: 18px; height: 18px; }
+  .top-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  .pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 0 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
+    cursor: pointer; text-decoration: none; min-height: 44px; min-width: 44px;
+    backdrop-filter: blur(10px);
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .pill:hover { border-color: var(--border-strong); background: var(--surface-2); color: #fff; }
+  .pill:active { transform: scale(0.97); }
+  .pill-1930 {
+    background: linear-gradient(135deg, rgba(235, 76, 20, 0.92), rgba(150, 32, 8, 0.95));
+    border-color: rgba(255, 214, 180, 0.52); color: #fff; font-weight: 800;
+    box-shadow: 0 6px 18px rgba(201, 56, 9, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .pill-1930:hover { background: linear-gradient(135deg, #ff6b2b, #c93809); }
+  .pill-active { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .pill-exit { background: rgba(18, 3, 1, 0.5); color: var(--muted); font-size: 0.78rem; }
+  select.pill { appearance: auto; padding-right: 10px; }
+  select.pill option { background: var(--bg-elevated); color: var(--text); }
+
+  /* Persistent Status + Urgent Change Strip */
+  .status-strip-wrap { max-width: 760px; margin: 10px auto 0; padding: 0 16px; }
+  .status-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 8px 14px; border-radius: 14px;
+    background: rgba(34, 13, 8, 0.72);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    font-size: 0.8rem;
+  }
+  .urgent-btn {
+    padding: 0 14px; border-radius: 999px; border: 1px solid var(--danger-border);
+    background: var(--danger-bg); color: #FECACA; font-weight: 800; font-size: 0.8rem;
+    cursor: pointer; min-height: 44px; transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .urgent-btn:hover { background: var(--danger); color: #fff; }
+  .urgent-btn:active { transform: scale(0.97); }
+
+  /* â”€â”€ Layout & Screens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 28px; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: screenReveal 0.34s var(--ease-out) both; }
+  @keyframes screenReveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  @keyframes animationIn {
+    0% { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+  }
+  .animate-on-scroll {
+    animation: animationIn 0.65s var(--ease-out) both;
+    animation-play-state: paused;
+  }
+  .animate-on-scroll.animate { animation-play-state: running; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .animate-on-scroll { opacity: 1; transform: none; filter: none; }
+  }
+
+  /* â”€â”€ Glowing Liquid-Glass Hero Panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .hero-panel {
+    position: relative; overflow: hidden; border-radius: var(--radius-lg);
+    padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 28px); margin-bottom: 16px;
+    background:
+      radial-gradient(110% 100% at 96% 0%, rgba(255, 212, 174, 0.38) 0%, transparent 52%),
+      linear-gradient(138deg, #E04712 0%, #8C2206 54%, #3D0D04 100%);
+    border: 1px solid rgba(255, 218, 186, 0.4);
+    box-shadow:
+      0 20px 48px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(201, 56, 9, 0.22),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+  }
+  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .hero-panel h1 {
+    font-size: clamp(1.5rem, 1.24rem + 1.3vw, 2.2rem);
+    font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; color: #fff;
+    margin: 12px 0 10px; max-width: 24ch;
+  }
+  .hero-panel .hero-sub { color: rgba(255, 246, 238, 0.9); font-size: 0.96rem; line-height: 1.58; max-width: 58ch; margin-bottom: 18px; }
+
+  .triage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .triage-tile {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px; border-radius: 16px; text-align: left; cursor: pointer;
+    background: linear-gradient(145deg, rgba(24, 6, 3, 0.62), rgba(18, 3, 1, 0.78));
+    border: 1px solid rgba(255, 222, 194, 0.34);
+    box-shadow: 0 10px 24px rgba(18, 3, 1, 0.34), inset 0 1px 0 rgba(255, 240, 226, 0.24);
+    backdrop-filter: blur(12px);
+    color: #fff; min-height: 82px;
+    transition: transform 0.16s var(--ease-out), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .triage-tile:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, rgba(36, 10, 5, 0.78), rgba(18, 3, 1, 0.9));
+    border-color: rgba(255, 234, 214, 0.68);
+    box-shadow: 0 14px 30px rgba(18, 3, 1, 0.48), 0 0 22px rgba(255, 130, 68, 0.22);
+  }
+  .triage-tile:active { transform: scale(0.985); }
+  .triage-tile strong { display: block; font-size: 0.96rem; line-height: 1.3; color: #fff; margin-bottom: 2px; }
+  .triage-tile span { display: block; font-size: 0.8rem; color: var(--sand); line-height: 1.4; }
+
+  /* â”€â”€ Liquid Glass Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .card {
+    background: linear-gradient(180deg, rgba(38, 15, 9, 0.86), rgba(22, 8, 5, 0.94));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 226, 200, 0.1);
+  }
+  .card-title {
+    font-size: 1.06rem; font-weight: 800; letter-spacing: -0.015em; color: var(--text);
+    margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .card-title-group { display: inline-flex; align-items: center; gap: 12px; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .small { font-size: 0.82rem; }
+
+  /* â”€â”€ Badges & Alerts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .badge-hero { background: rgba(18, 3, 1, 0.44); color: var(--sand); border: 1px solid rgba(255, 218, 186, 0.4); backdrop-filter: blur(8px); }
+  .badge-red { background: rgba(201, 56, 9, 0.24); color: #FDBA8C; border: 1px solid rgba(201, 56, 9, 0.55); }
+  .badge-sand { background: rgba(232, 192, 155, 0.14); color: var(--sand); border: 1px solid rgba(232, 192, 155, 0.35); }
+  .badge-green { background: var(--safe-bg); color: #6EE7B7; border: 1px solid var(--safe-border); }
+  .badge-warn { background: var(--warn-bg); color: #FDE68A; border: 1px solid var(--warn-border); }
+
+  .alert-box { border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 0.88rem; line-height: 1.52; }
+  .alert-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: #FDE68A; }
+  .alert-danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: #FECACA; }
+  .alert-safe { background: var(--safe-bg); border: 1px solid var(--safe-border); color: #A7F3D0; }
+  .alert-info { background: rgba(232, 192, 155, 0.08); border: 1px solid var(--border-strong); color: var(--text-soft); }
+
+  /* â”€â”€ Buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-strong);
+    background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.94rem;
+    cursor: pointer; text-decoration: none; min-height: 48px;
+    box-shadow: inset 0 1px 0 rgba(255, 238, 222, 0.1);
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  body.senior-mode .btn { min-height: 58px; font-size: 1.06rem; }
+  .btn:hover { background: rgba(62, 24, 15, 0.95); border-color: rgba(255, 214, 180, 0.52); color: #fff; }
+  .btn:active { transform: scale(0.985); }
+  .btn-block { width: 100%; }
+  .btn-primary {
+    background: linear-gradient(180deg, #df4410, var(--ember-hover));
+    border-color: rgba(255, 218, 186, 0.4); color: #fff;
+    box-shadow: 0 8px 22px rgba(201, 56, 9, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .btn-primary:hover { background: linear-gradient(180deg, #f0531c, var(--ember)); }
+  .btn-green { background: #0F8F54; border-color: rgba(110, 231, 183, 0.38); color: #fff; }
+  .btn-green:hover { background: #12a360; }
+  .btn-light { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .btn-light:hover { background: var(--sand); border-color: var(--sand); color: var(--bg); }
+  .btn-danger { background: var(--danger-bg); border-color: var(--danger-border); color: #FECACA; }
+  .btn-danger:hover { background: var(--danger); color: #fff; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-row > * { flex: 1; min-width: 145px; }
+
+  /* â”€â”€ Inputs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  textarea, input[type="text"], input[type="date"], input[type="time"], select:not(.pill) {
+    width: 100%; background: var(--surface-input); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); padding: 12px 14px; color: var(--text); outline: none; min-height: 48px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  textarea::placeholder, input::placeholder { color: #8b6f61; }
+  textarea:focus, input:focus, select:not(.pill):focus {
+    border-color: var(--ember-bright); box-shadow: 0 0 0 3px rgba(201, 56, 9, 0.25);
+  }
+  select:not(.pill) option { background: var(--bg-elevated); color: var(--text); }
+
+  .check-inline {
+    display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem;
+    color: var(--text-soft); cursor: pointer; margin-top: 10px; min-height: 44px; padding: 4px 0;
+  }
+  .check-inline input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--ember); flex-shrink: 0; }
+
+  /* â”€â”€ Elapsed Banner & Single-Action Focus â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .elapsed-banner {
+    background:
+      radial-gradient(100% 120% at 100% 0%, rgba(255, 206, 168, 0.24), transparent 55%),
+      linear-gradient(135deg, rgba(201, 56, 9, 0.34), rgba(100, 23, 7, 0.48));
+    border: 1px solid rgba(255, 204, 164, 0.4); border-radius: var(--radius-lg);
+    padding: 18px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 238, 222, 0.22);
+  }
+  .elapsed-banner.calm { background: linear-gradient(135deg, rgba(18, 183, 106, 0.18), rgba(12, 46, 31, 0.48)); border-color: var(--safe-border); }
+  .elapsed-left { display: flex; align-items: center; gap: 12px; }
+  .elapsed-clock { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.32rem; font-weight: 800; color: var(--sand); }
+
+  .focus-step {
+    background:
+      radial-gradient(90% 90% at 100% 0%, rgba(255, 130, 68, 0.16), transparent 60%),
+      rgba(20, 6, 3, 0.92);
+    border: 1.5px solid rgba(255, 132, 68, 0.72);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), 0 0 26px rgba(201, 56, 9, 0.18);
+  }
+  .focus-step h2 { font-size: 1.24rem; margin: 8px 0; color: #fff; letter-spacing: -0.02em; }
+
+  .step-item {
+    display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px;
+    border-radius: 12px; border: 1px solid var(--border); background: var(--surface-input);
+    margin-bottom: 8px; cursor: pointer;
+  }
+  .step-item.done { opacity: 0.62; border-color: var(--safe-border); background: rgba(18, 183, 106, 0.06); }
+  .step-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--safe); flex-shrink: 0; }
+
+  /* â”€â”€ KV Grid, Drafts, Trail SVG, Warnings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
+  .kv { background: var(--surface-input); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .kv-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+  .kv-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; color: var(--text); word-break: break-word; }
+
+  .draft-box {
+    background: var(--surface-input); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.83rem; line-height: 1.62; color: var(--text-soft); max-height: 300px; overflow-y: auto; margin: 10px 0;
+  }
+
+  .trail-svg {
+    width: 100%; height: auto;
+    background: radial-gradient(80% 90% at 50% 50%, rgba(201, 56, 9, 0.14), transparent 70%), var(--surface-input);
+    border-radius: 14px; border: 1px solid var(--border); display: block;
+  }
+  .flow-line { stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -28; } }
+
+  .warn-item {
+    border-left: 3px solid var(--ember-bright); background: rgba(201, 56, 9, 0.12);
+    padding: 12px 14px; border-radius: 0 12px 12px 0; margin-bottom: 8px; font-size: 0.88rem; color: var(--text-soft);
+  }
+  .warn-item-amber { border-left-color: var(--sand); background: rgba(232, 192, 155, 0.08); }
+
+  .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 8px; }
+  .trust-item { background: rgba(18, 3, 1, 0.58); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .trust-item strong { display: block; font-size: 0.9rem; color: var(--sand); margin: 6px 0 4px; }
+  .trust-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* â”€â”€ Modals â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(8, 2, 1, 0.82); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 560px; max-height: 90dvh; overflow-y: auto;
+    background: linear-gradient(180deg, #270e08, #170603);
+    border: 1px solid var(--border-strong); border-radius: 20px; padding: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 226, 200, 0.18);
+  }
+
+  /* â”€â”€ 6-Tab Glass Bottom Navigation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(18, 3, 1, 0.94); backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav-inner { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .nav-btn {
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-size: 0.72rem; font-weight: 700; min-height: 50px; padding: 6px 2px; cursor: pointer; border-radius: 12px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active {
+    color: var(--sand); background: rgba(201, 56, 9, 0.24);
+    border-color: rgba(255, 202, 162, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 238, 222, 0.22);
+  }
+
+  .toast {
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.86rem;
+    padding: 10px 18px; border-radius: 999px; display: none; z-index: 90;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); max-width: 92vw; text-align: center;
+  }
+
+  table.judge-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+  table.judge-tbl th, table.judge-tbl td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+  table.judge-tbl th { background: rgba(232, 192, 155, 0.12); color: var(--sand); }
+
+  .disclaimer {
+    margin-top: 20px; padding: 14px 10px; border-top: 1px solid var(--border);
+    font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.6;
+  }
+
+  @media (max-width: 520px) {
+    .prism-hero-stage { width: 62px; height: 62px; border-radius: 16px; }
+    .prism-hero-stage svg { width: 42px; height: 42px; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; padding: 0; font-size: 12px; }
+    .top-bar, .status-strip-wrap, .bottom-nav, .no-print, .btn, .toast, .modal-backdrop, .prism-tile { display: none !important; }
+    .screen { display: none !important; }
+    #screen-papers { display: block !important; }
+    .card, .draft-box, .kv, .alert-box { background: #fff !important; color: #111 !important; border: 1px solid #888 !important; max-height: none !important; box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared 3D Amber Liquid-Glass SVG Symbol Library -->
+<svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-amber-core" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFB877" />
+      <stop offset="42%" stop-color="#EC5514" />
+      <stop offset="100%" stop-color="#8A1E05" />
+    </linearGradient>
+    <linearGradient id="g-glass-layer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5EB" stop-opacity="0.65" />
+      <stop offset="45%" stop-color="#FF9A52" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#C93809" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="g-glass-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94" />
+      <stop offset="50%" stop-color="#FFD4B0" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.58" />
+    </linearGradient>
+    <linearGradient id="g-ember-deep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B83208" />
+      <stop offset="100%" stop-color="#4A0F04" />
+    </linearGradient>
+    <radialGradient id="g-specular" cx="30%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#FFF7EE" stop-opacity="0.88" />
+      <stop offset="45%" stop-color="#FF9D52" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#C93809" stop-opacity="0" />
+    </radialGradient>
+
+    <symbol id="sym-shield" viewBox="0 0 48 48">
+      <rect x="7" y="9" width="26" height="30" rx="8" fill="url(#g-ember-deep)" opacity="0.7" />
+      <path d="M26 6L40 11.5V23.5C40 32.8 33.8 39.2 26 42C18.2 39.2 12 32.8 12 23.5V11.5L26 6Z" fill="url(#g-amber-core)" />
+      <path d="M22 10L35 15V25C35 32.6 29.8 37.9 22 40.5C14.2 37.9 9 32.6 9 25V15L22 10Z" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <circle cx="19" cy="20" r="8" fill="url(#g-specular)" />
+      <path d="M17.5 25L20.8 28.2L27.2 21.4" fill="none" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="sym-lock" viewBox="0 0 48 48">
+      <rect x="6" y="16" width="28" height="24" rx="7" fill="url(#g-amber-core)" />
+      <path d="M18 18V13C18 8.6 21.6 5 26 5C30.4 5 34 8.6 34 13V18" fill="none" stroke="url(#g-glass-rim)" stroke-width="3.2" stroke-linecap="round" />
+      <rect x="13" y="18" width="26" height="23" rx="7" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <circle cx="23" cy="24" r="7" fill="url(#g-specular)" />
+      <circle cx="26" cy="28" r="2.6" fill="#FFF7EE" />
+      <path d="M26 30.5V34" stroke="#FFF7EE" stroke-width="2.2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="sym-dial" viewBox="0 0 48 48">
+      <circle cx="23" cy="25" r="16" fill="url(#g-amber-core)" />
+      <path d="M25 7C34.9 7 43 15.1 43 25H25V7Z" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <circle cx="22" cy="26" r="15" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.35" />
+      <circle cx="18" cy="20" r="8" fill="url(#g-specular)" />
+      <path d="M22 18V26L27.5 29" fill="none" stroke="#FFF7EE" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="sym-bolt" viewBox="0 0 48 48">
+      <rect x="9" y="9" width="26" height="30" rx="8" fill="url(#g-ember-deep)" opacity="0.65" />
+      <path d="M28 5L12 27H23L19 43L37 20H25.5L28 5Z" fill="url(#g-amber-core)" />
+      <path d="M26 8L13 26H22.5L19.5 39L34 21H24.5L26 8Z" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.35" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="sym-card" viewBox="0 0 48 48">
+      <rect x="6" y="10" width="30" height="21" rx="6" fill="url(#g-amber-core)" />
+      <rect x="11" y="16" width="31" height="22" rx="6" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <rect x="11" y="21" width="31" height="4.5" fill="rgba(255,245,235,0.28)" />
+      <rect x="16" y="29" width="9" height="4" rx="1.5" fill="#FFF7EE" opacity="0.88" />
+    </symbol>
+    <symbol id="sym-mic" viewBox="0 0 48 48">
+      <rect x="15" y="7" width="14" height="22" rx="7" fill="url(#g-amber-core)" />
+      <rect x="18" y="9" width="14" height="22" rx="7" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <path d="M11 23C11 30.2 16.8 36 24 36C31.2 36 37 30.2 37 23" fill="none" stroke="url(#g-glass-rim)" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M24 36V42M18 42H30" stroke="#FFF7EE" stroke-width="2.2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="sym-doc" viewBox="0 0 48 48">
+      <rect x="9" y="6" width="24" height="31" rx="6" fill="url(#g-amber-core)" />
+      <rect x="15" y="11" width="24" height="31" rx="6" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <line x1="21" y1="20" x2="33" y2="20" stroke="#FFF7EE" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="21" y1="26" x2="33" y2="26" stroke="#FFF7EE" stroke-width="2.2" stroke-linecap="round" opacity="0.82" />
+      <line x1="21" y1="32" x2="29" y2="32" stroke="#FFF7EE" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+    </symbol>
+    <symbol id="sym-phone" viewBox="0 0 48 48">
+      <rect x="8" y="8" width="28" height="28" rx="9" fill="url(#g-amber-core)" />
+      <rect x="12" y="12" width="28" height="28" rx="9" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <path d="M32.5 29.2v2.4a1.7 1.7 0 0 1-1.9 1.7 15.8 15.8 0 0 1-6.9-2.5 15.5 15.5 0 0 1-4.8-4.8 15.8 15.8 0 0 1-2.5-6.9 1.7 1.7 0 0 1 1.7-1.9h2.4a1.7 1.7 0 0 1 1.7 1.4 10 10 0 0 0 .6 2.2 1.7 1.7 0 0 1-.4 1.7l-1 1a12.8 12.8 0 0 0 4.8 4.8l1-1a1.7 1.7 0 0 1 1.7-.4 10 10 0 0 0 2.2.6 1.7 1.7 0 0 1 1.4 1.7z" fill="#FFF7EE" />
+    </symbol>
+    <symbol id="sym-user" viewBox="0 0 48 48">
+      <circle cx="22" cy="15" r="8" fill="url(#g-amber-core)" />
+      <path d="M8 39C8 31.3 14.3 25 22 25C29.7 25 36 31.3 36 39V41H8V39Z" fill="url(#g-amber-core)" />
+      <circle cx="25" cy="16" r="8" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <path d="M11 40C11 32.3 17.3 26 25 26C32.7 26 39 32.3 39 40V42H11V40Z" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" />
+      <circle cx="23" cy="14" r="4.5" fill="url(#g-specular)" />
+    </symbol>
+    <symbol id="sym-trail" viewBox="0 0 48 48">
+      <circle cx="14" cy="24" r="7" fill="url(#g-amber-core)" />
+      <circle cx="34" cy="14" r="6.5" fill="url(#g-amber-core)" />
+      <circle cx="34" cy="34" r="6.5" fill="url(#g-amber-core)" />
+      <path d="M20 21L28 16.5M20 27L28 31.5" stroke="#FFF7EE" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" />
+      <circle cx="15" cy="24" r="7.5" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.35" />
+      <circle cx="34" cy="14" r="7" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.35" />
+      <circle cx="34" cy="34" r="7" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.35" />
+    </symbol>
+    <symbol id="sym-alert" viewBox="0 0 48 48">
+      <path d="M22 7L39 37H5L22 7Z" fill="url(#g-amber-core)" stroke-linejoin="round" />
+      <path d="M25 10L42 39H8L25 10Z" fill="url(#g-glass-layer)" stroke="url(#g-glass-rim)" stroke-width="1.4" stroke-linejoin="round" />
+      <line x1="25" y1="21" x2="25" y2="29" stroke="#FFF7EE" stroke-width="2.6" stroke-linecap="round" />
+      <circle cx="25" cy="34" r="1.6" fill="#FFF7EE" />
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Clean Victim-First Glass Header -->
+<header class="top-bar">
+  <div class="top-inner">
+    <button class="brand" id="brandHomeBtn" type="button" aria-label="GoldenHour Home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-shield" /></svg></span>
+      <span>GoldenHour</span>
+    </button>
+    <div class="top-controls">
+      <select id="langSelect" class="pill" aria-label="Choose Language">
+        <option value="en">EN</option>
+        <option value="hinglish">Hinglish</option>
+        <option value="hi">à¤¹à¤¿à¤‚à¤¦à¥€</option>
+        <option value="kn">à²•à²¨à³à²¨à²¡</option>
+      </select>
+      <button class="pill" id="seniorBtn" type="button">Big Text</button>
+      <button class="pill pill-exit" id="quickExitBtn" type="button" title="Leaves this page quickly. Note: does not clear browser history or downloads.">Quick Exit</button>
+      <a class="pill pill-1930" href="tel:1930">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>1930</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Persistent Local-Save Status + Urgent Change Menu -->
+<div class="status-strip-wrap no-print">
+  <div class="status-strip">
+    <span id="saveMeta" class="muted">Saved locally Â· Draft only (not submitted)</span>
+    <button class="urgent-btn" id="openUrgentBtn" type="button">Something urgent has changed</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ==================== 1. HOME ==================== -->
+  <section id="screen-home" class="screen active">
+    <div class="card" id="firstLangCard" style="display:none;">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-shield" /></svg></span>
+          <span>Choose your language / à¤­à¤¾à¤·à¤¾ à¤šà¥à¤¨à¥‡à¤‚ / à²­à²¾à²·à³† à²†à²¯à³à²•à³†à²®à²¾à²¡à²¿</span>
+        </span>
+      </div>
+      <div class="btn-row">
+        <button class="btn" data-pick-lang="en" type="button">English</button>
+        <button class="btn" data-pick-lang="hinglish" type="button">Hinglish</button>
+        <button class="btn" data-pick-lang="hi" type="button">à¤¹à¤¿à¤‚à¤¦à¥€</button>
+        <button class="btn" data-pick-lang="kn" type="button">à²•à²¨à³à²¨à²¡</button>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="hero-top">
+        <div>
+          <span class="badge badge-hero">Calm, Private Cyber Response</span>
+          <h1 id="t-hero-h1">Scam happened or worried right now? Pick what matches best.</h1>
+        </div>
+        <div class="prism-hero-stage" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><use href="#sym-shield" /></svg>
+        </div>
+      </div>
+      <p id="t-hero-sub" class="hero-sub">Fast reporting helps banks place lien alerts earlier. Everything stays private on your device.</p>
+
+      <div class="triage-grid">
+        <button class="triage-tile" data-triage="live_call" type="button">
+          <span class="prism-mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-phone" /></svg></span>
+          <div>
+            <strong id="t-btn-live">Scammer is on the line now</strong>
+            <span id="t-btn-live-sub">Fake CBI/police call, threats, or live screen-share</span>
+          </div>
+        </button>
+        <button class="triage-tile" data-triage="money_lost" type="button">
+          <span class="prism-mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-card" /></svg></span>
+          <div>
+            <strong id="t-btn-money">Money was debited</strong>
+            <span id="t-btn-money-sub">UPI, card, QR, job, or trading scam</span>
+          </div>
+        </button>
+        <button class="triage-tile" data-triage="pre_loss" type="button">
+          <span class="prism-mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-lock" /></svg></span>
+          <div>
+            <strong id="t-btn-preloss">Shared OTP / link / app â€” no debit yet</strong>
+            <span id="t-btn-preloss-sub">Stop damage before any money moves</span>
+          </div>
+        </button>
+        <button class="triage-tile" data-triage="blackmail" type="button">
+          <span class="prism-mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-alert" /></svg></span>
+          <div>
+            <strong id="t-btn-blackmail">Photo, video, or loan-app threat</strong>
+            <span id="t-btn-blackmail-sub">Sextortion, morphed photos, or harassment</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card animate-on-scroll">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-bolt" /></svg></span>
+          <span id="t-prev-title">Check Before You Pay (Suspicious Message?)</span>
+        </span>
+        <span class="badge badge-green">Prevention Mode</span>
+      </div>
+      <p class="muted small" style="margin-bottom:10px;">Paste a suspicious SMS, WhatsApp message, or payment request before sending money for an instant offline safety verdict.</p>
+      <textarea id="quickCheckInput" rows="3" placeholder="Paste message here... e.g., 'Pay Rs 10 to unlock parcel' or 'Enter UPI PIN to receive refund'"></textarea>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-primary" id="runQuickCheckBtn" type="button">Check Message Now</button>
+        <button class="btn" id="openStoryBtn" type="button">Enter Full Story &amp; Evidence</button>
+      </div>
+      <div id="quickCheckResult" style="display:none;"></div>
+    </div>
+
+    <div class="card animate-on-scroll">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-doc" /></svg></span>
+          <span>Specific Indian Scam Scenario?</span>
+        </span>
+      </div>
+      <div class="btn-row">
+        <select id="scenarioJumpSelect" aria-label="Choose specific scam scenario"></select>
+        <button class="btn" id="scenarioJumpBtn" type="button">Open Playbook</button>
+      </div>
+    </div>
+
+    <div class="card animate-on-scroll">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-lock" /></svg></span>
+          <span>Privacy &amp; Safety Built In</span>
+        </span>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-item">
+          <span class="prism-mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-shield" /></svg></span>
+          <strong>Stateless Local Case</strong>
+          <p>Autosaved on your device only; never auto-submitted to any portal.</p>
+        </div>
+        <div class="trust-item">
+          <span class="prism-mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-lock" /></svg></span>
+          <strong>Auto-Redaction + Consent</strong>
+          <p>OTPs, PINs, CVVs &amp; IDs are stripped; AI sees nothing without your consent.</p>
+        </div>
+        <div class="trust-item">
+          <span class="prism-mini" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-doc" /></svg></span>
+          <strong>Works Offline</strong>
+          <p>All 15 playbooks, call scripts &amp; RBI drafts run even without internet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. STORY & EVIDENCE ==================== -->
+  <section id="screen-story" class="screen">
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-mic" /></svg></span>
+          <span>1. Tell Us What Happened</span>
+        </span>
+        <span class="badge badge-sand" id="redactionBadge" style="display:none;">Secrets Auto-Redacted</span>
+      </div>
+      <p class="muted small" style="margin-bottom:8px;">Type or dictate what happened. Everything autosaves locally on every keystroke.</p>
+      <textarea id="storyInput" rows="4" placeholder="Describe who contacted you, what they said, and what happened..."></textarea>
+
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn" id="micBtn" type="button">Speak Story</button>
+        <label class="btn" style="cursor:pointer;">
+          <span>Upload Screenshot</span>
+          <input type="file" id="screenshotInput" accept="image/png,image/jpeg,image/webp" hidden />
+        </label>
+      </div>
+      <p id="voiceStatus" class="muted small" style="margin-top:6px;"></p>
+
+      <label class="check-inline">
+        <input type="checkbox" id="dontKnowFlag" />
+        <span><strong>Don't know mode:</strong> Leave unknown fields blank â€” never guess missing facts.</span>
+      </label>
+      <label class="check-inline">
+        <input type="checkbox" id="helperModeFlag" />
+        <span><strong>Helper / Family mode:</strong> A trusted family member is assisting the victim.</span>
+      </label>
+      <label class="check-inline">
+        <input type="checkbox" id="missingSmsFlag" />
+        <span><strong>No SMS debit alert received:</strong> No bank alert arrived for a debit above â‚¹500.</span>
+      </label>
+
+      <div id="contradictionBox" class="alert-box alert-warn" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-doc" /></svg></span>
+          <span>2. Transaction &amp; Evidence Details</span>
+        </span>
+        <button class="btn" id="addTxnBtn" type="button" style="min-height:42px; padding:6px 12px; font-size:0.82rem;">+ Log Transaction</button>
+      </div>
+      <div id="imgPreviewWrap" style="display:none; margin-bottom:10px;">
+        <img id="imgPreview" alt="Sanitized screenshot preview" style="max-width:100%; max-height:190px; border-radius:10px; border:1px solid var(--border-strong);" />
+        <div id="imgMetaNote" class="muted small" style="margin-top:4px;"></div>
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv"><div class="kv-label">Bank Name</div><input type="text" id="evBankName" placeholder="e.g. SBI / HDFC" /></div>
+        <div class="kv"><div class="kv-label">Amount (â‚¹)</div><input type="text" id="evAmount" placeholder="e.g. 48500" /></div>
+        <div class="kv"><div class="kv-label">12-Digit UTR / Txn ID</div><input type="text" id="evUtr" placeholder="e.g. 412345678901" /></div>
+        <div class="kv"><div class="kv-label">Bank Complaint Ref</div><input type="text" id="evComplaintRef" placeholder="From bank call/SMS" /></div>
+        <div class="kv"><div class="kv-label">Suspect UPI / Account</div><input type="text" id="evUpi" placeholder="e.g. scammer@upi" /></div>
+        <div class="kv"><div class="kv-label">Suspect Phone</div><input type="text" id="evPhone" placeholder="e.g. +91-9000000000" /></div>
+        <div class="kv"><div class="kv-label">Incident Date</div><input type="date" id="evDate" /></div>
+        <div class="kv"><div class="kv-label">Incident Time</div><input type="time" id="evTime" /></div>
+      </div>
+      <div class="kv" style="margin-top:10px;">
+        <div class="kv-label">Suspicious URLs (Plain Text â€” Never Clickable)</div>
+        <div class="kv-val" id="evUrls">None detected</div>
+      </div>
+      <div id="duplicateBox" class="alert-box alert-warn" style="display:none;"></div>
+      <div id="txnListWrap" style="margin-top:10px;"></div>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-primary" id="analyzeBtn" type="button">Analyze Case &amp; Open Action Plan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PLAN & BANK CALL MODE ==================== -->
+  <section id="screen-plan" class="screen">
+    <div id="elapsedBanner" class="elapsed-banner">
+      <div class="elapsed-left">
+        <span class="prism-tile" aria-hidden="true" style="width:48px; height:48px;"><svg viewBox="0 0 48 48" style="width:30px; height:30px;"><use href="#sym-dial" /></svg></span>
+        <div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+            <span class="badge badge-red" id="planScamName">UPI / OTP Fraud</span>
+            <span class="badge badge-sand" id="planIscmTag">ISCM: FIN</span>
+            <span class="badge badge-warn" id="planConfBadge">Confidence: Medium</span>
+          </div>
+          <div id="elapsedSubtitle" class="small">Time since incident â€” faster reporting improves freeze chances</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="elapsed-clock" id="elapsedClock">Time not set</div>
+      </div>
+    </div>
+
+    <div id="distressCard" class="alert-box alert-safe" style="display:none;">
+      <strong>It is okay to pause and talk to someone.</strong> You are facing a crime, not at fault. Free, confidential 24Ã—7 support: <strong>Tele-MANAS <a href="tel:14416">14416</a></strong> (or <a href="tel:18008914416">1800-891-4416</a>). Emergency police: <a href="tel:112">112</a>.
+    </div>
+
+    <div id="planContradictionAlert" class="alert-box alert-warn" style="display:none;"></div>
+    <div id="urgentOverrideNotice" class="alert-box alert-danger" style="display:none;"></div>
+
+    <div class="focus-step" id="focusStepCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-red" id="focusStepBadge">Step 1 of 5</span>
+        <span class="badge badge-green" id="progressPill">0 / 5 Done</span>
+      </div>
+      <h2 id="focusStepTitle">Call 1930 immediately</h2>
+      <p id="focusStepWhy" class="muted" style="margin-bottom:14px;"></p>
+      <div class="btn-row">
+        <button class="btn btn-green" id="markFocusDoneBtn" type="button">Mark Done &amp; Next Step</button>
+        <button class="btn" id="readFocusBtn" type="button">Read Aloud</button>
+        <button class="btn" id="stopVoiceBtn" type="button">Stop Voice</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-shield" /></svg></span>
+          <span>All Steps in This Playbook</span>
+        </span>
+        <button class="btn" id="toggleAllStepsBtn" type="button" style="min-height:42px; padding:6px 12px; font-size:0.82rem;">Show All Steps</button>
+      </div>
+      <div id="checklistWrap" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-phone" /></svg></span>
+          <span>Bank Call Mode (Works Offline)</span>
+        </span>
+        <span class="badge badge-sand" id="callTimerBadge">Call Timer: 00:00</span>
+      </div>
+      <div class="alert-box alert-info">
+        <strong>Safety Rule:</strong> Never search Google for bank customer care numbers. Call the official 24Ã—7 toll-free number printed on the <strong>back of your debit/credit card</strong> or inside your <strong>official bank mobile app</strong>.
+      </div>
+      <div class="draft-box" id="cheatCardText" style="max-height:none;"></div>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="btn btn-primary" id="toggleCallTimerBtn" type="button">Start Call Timer</button>
+        <button class="btn" id="readCallScriptBtn" type="button">Read Script Aloud</button>
+        <button class="btn" id="copyCallScriptBtn" type="button">Copy Script</button>
+      </div>
+      <label class="kv-label" for="postCallComplaintRef" style="display:block;">What complaint / ticket number did the bank give you?</label>
+      <input type="text" id="postCallComplaintRef" placeholder="Enter bank complaint number &amp; timestamp here (autosaves)" />
+    </div>
+
+    <button class="btn btn-primary btn-block" id="goToPapersBtn" type="button">Open Quality Check &amp; Draft Complaints</button>
+  </section>
+
+  <!-- ==================== 4. PAPERS & QUALITY CHECK ==================== -->
+  <section id="screen-papers" class="screen">
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-shield" /></svg></span>
+          <span>Final Case Quality Check</span>
+        </span>
+        <span class="badge badge-green" id="qualityStatusBadge">Checking...</span>
+      </div>
+      <div id="qualityGrid" class="kv-grid"></div>
+      <div id="qualityNotes" class="alert-box alert-info"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-doc" /></svg></span>
+          <span>RBI Liability Summary &amp; Local Drafts</span>
+        </span>
+        <span class="badge badge-green" id="rbiRegimeBadge">RBI 2017 Circular</span>
+      </div>
+      <p id="rbiSummary" class="small" style="color:var(--text-soft); margin-bottom:10px;"></p>
+
+      <div class="card-title" style="margin-top:12px;">
+        <span>1. Bank Dispute Letter (Local Draft)</span>
+        <button class="btn no-print" id="copyBankLetterBtn" type="button" style="min-height:42px; padding:6px 12px; font-size:0.82rem;">Copy</button>
+      </div>
+      <div class="draft-box" id="bankLetterBox"></div>
+
+      <div class="card-title" style="margin-top:12px;">
+        <span>2. National Cybercrime Portal Text (cybercrime.gov.in)</span>
+        <button class="btn no-print" id="copyPortalTextBtn" type="button" style="min-height:42px; padding:6px 12px; font-size:0.82rem;">Copy</button>
+      </div>
+      <p id="portalCharMeta" class="muted small"></p>
+      <div class="draft-box" id="portalTextBox"></div>
+
+      <div class="btn-row no-print" style="margin-top:10px;">
+        <button class="btn btn-light" id="printPdfBtn" type="button">Print / Save 1-Page PDF</button>
+        <button class="btn" id="exportJsonBtn" type="button">Export Case JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          <span>Import Case JSON</span>
+          <input type="file" id="importJsonInput" accept="application/json" hidden />
+        </label>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block no-print" id="goToTrailBtn" type="button">View Money Trail &amp; Warnings</button>
+  </section>
+
+  <!-- ==================== 5. TRAIL & WARNINGS ==================== -->
+  <section id="screen-trail" class="screen">
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-trail" /></svg></span>
+          <span>Animated Money Trail Map</span>
+        </span>
+      </div>
+      <p class="muted small" style="margin-bottom:10px;">Funds often hop from Layer 1 into mule accounts quickly. Calling 1930 triggers inter-bank CFCFRMS lien alerts.</p>
+      <svg class="trail-svg" viewBox="0 0 640 220" aria-label="Money trail diagram">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFD4B0" />
+          </marker>
+          <linearGradient id="nodeGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3a160c" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#190704" stop-opacity="0.96" />
+          </linearGradient>
+          <linearGradient id="freezeGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#C93809" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#5a1405" stop-opacity="0.94" />
+          </linearGradient>
+        </defs>
+        <line x1="130" y1="110" x2="242" y2="110" stroke="#FF6B2B" stroke-width="3" class="flow-line" marker-end="url(#arrow)" />
+        <line x1="378" y1="95" x2="488" y2="62" stroke="#E8C09B" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)" />
+        <line x1="378" y1="125" x2="488" y2="162" stroke="#C93809" stroke-width="2.5" class="flow-line" marker-end="url(#arrow)" />
+
+        <rect x="14" y="70" width="114" height="80" rx="14" fill="url(#nodeGlass)" stroke="url(#g-glass-rim)" stroke-opacity="0.55" stroke-width="1.4" />
+        <text x="71" y="98" text-anchor="middle" fill="#E8C09B" font-size="10" font-weight="700">YOUR ACCOUNT</text>
+        <text x="71" y="120" text-anchor="middle" fill="#FAF4EE" font-size="12" font-weight="800" id="svgAmount">Amount</text>
+        <text x="71" y="138" text-anchor="middle" fill="#B59A8B" font-size="10">T = 0</text>
+
+        <rect x="246" y="70" width="130" height="80" rx="14" fill="url(#freezeGlass)" stroke="url(#g-glass-rim)" stroke-width="1.6" />
+        <text x="311" y="98" text-anchor="middle" fill="#FFE3C6" font-size="10" font-weight="700">LAYER 1 (LIEN)</text>
+        <text x="311" y="118" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" id="svgUpi">suspect@upi</text>
+        <text x="311" y="136" text-anchor="middle" fill="#FFD4B0" font-size="10">1930 / CFCFRMS</text>
+
+        <rect x="492" y="24" width="134" height="72" rx="14" fill="url(#nodeGlass)" stroke="url(#g-glass-rim)" stroke-opacity="0.45" stroke-width="1.2" />
+        <text x="559" y="52" text-anchor="middle" fill="#E8C09B" font-size="10" font-weight="700">LAYER 2 MULES</text>
+        <text x="559" y="72" text-anchor="middle" fill="#DFCBBF" font-size="10">Split across accounts</text>
+
+        <rect x="492" y="126" width="134" height="72" rx="14" fill="url(#nodeGlass)" stroke="#C93809" stroke-opacity="0.75" stroke-width="1.4" />
+        <text x="559" y="154" text-anchor="middle" fill="#FDBA8C" font-size="10" font-weight="700">EXIT / CASH-OUT</text>
+        <text x="559" y="174" text-anchor="middle" fill="#DFCBBF" font-size="10">ATM / Crypto / Vouchers</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-alert" /></svg></span>
+          <span>Second-Wave &amp; Recovery Scam Warnings</span>
+        </span>
+        <span class="badge badge-red">Cross-Cutting Protection</span>
+      </div>
+      <div id="warningsWrap"></div>
+      <div class="warn-item warn-item-amber">
+        <strong>Recovery Scam Warning:</strong> Anyone promising to recover your stolen money if you pay a "processing fee" or "tax", asking for OTP/UPI PIN, claiming guaranteed recovery, or impersonating police/bank officers is a high-risk scam trap. Official refunds via your bank or MHA MRM are free.
+      </div>
+      <div class="warn-item">
+        <strong>Common Second-Wave Traps:</strong> Fake customer-care numbers in search ads, AnyDesk/TeamViewer remote-access requests, fake arrest/legal notices, and unverified caller IDs.
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="goToCareBtn" type="button">Family Share, Summary &amp; Safety Drill</button>
+  </section>
+
+  <!-- ==================== 6. CARE, PORTALS & JUDGE MODE ==================== -->
+  <section id="screen-care" class="screen">
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-user" /></svg></span>
+          <span>Completion Summary &amp; Family Guardian Share</span>
+        </span>
+        <span class="badge badge-sand">Local Draft Only</span>
+      </div>
+      <div id="completionSummaryBox" class="draft-box" style="max-height:none;"></div>
+      <div class="btn-row no-print">
+        <button class="btn" id="copySummaryBtn" type="button">Copy Summary</button>
+        <a id="waShareBtn" class="btn btn-green" target="_blank" rel="noopener noreferrer">Share With Family (WhatsApp)</a>
+        <button class="btn btn-danger" id="wipeCaseBtn" type="button">Wipe Local Case</button>
+      </div>
+      <p class="muted small" style="margin-top:8px;">Honest privacy note: Wiping clears GoldenHour's saved local storage and preview, but does not erase browser history, network logs, or files you downloaded.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-shield" /></svg></span>
+          <span>Official Follow-Up &amp; Hardening Portals</span>
+        </span>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">NCRP (cybercrime.gov.in)</a>
+        <a class="btn" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer">Sanchar Saathi Chakshu</a>
+        <a class="btn" href="https://tafcop.sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">TAFCOP (Check SIMs)</a>
+        <a class="btn" href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener noreferrer">Lock Aadhaar Biometrics</a>
+        <a class="btn" href="https://cms.rbi.org.in" target="_blank" rel="noopener noreferrer">RBI Ombudsman (RB-IOS)</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-group">
+          <span class="prism-tile" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#sym-bolt" /></svg></span>
+          <span>2-Minute "Spot The Next Scam" Drill</span>
+        </span>
+      </div>
+      <div id="quizWrap"></div>
+    </div>
+
+    <!-- Judge / Evaluator Mode Panel -->
+    <div class="card" id="judgeCard" style="display:none;">
+      <div class="card-title">
+        <span>Judge &amp; Engineering Evaluation Panel</span>
+        <span class="badge badge-green" id="judgeModeBadge">LIVE / AUTO-FALLBACK</span>
+      </div>
+      <p class="muted small" style="margin-bottom:10px;">Visible via <code>?judge=1</code>. Test synthetic demo cases, inspect matched triage rules, and run automated offline triage self-tests.</p>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn" id="toggleAiModeBtn" type="button">Toggle Demo / Live AI</button>
+        <button class="btn" id="runSelfTestBtn" type="button">Run Offline Triage Self-Test</button>
+      </div>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn" data-demo="upi_otp" type="button">Demo: UPI / Electricity</button>
+        <button class="btn" data-demo="digital_arrest" type="button">Demo: Digital Arrest</button>
+        <button class="btn" data-demo="fake_investment" type="button">Demo: Investment App</button>
+      </div>
+      <div id="judgeMatchInfo" class="alert-box alert-info"></div>
+      <div id="judgeTestOutput"></div>
+    </div>
+
+    <div style="text-align:center; margin-top:8px;">
+      <button class="btn" id="revealJudgeBtn" type="button" style="min-height:44px; font-size:0.8rem; opacity:0.75;">Toggle Judge / Demo Tools</button>
+    </div>
+  </section>
+
+  <footer class="disclaimer">
+    <strong>GoldenHour gives guidance, not legal advice.</strong> Independent &amp; free â€” not affiliated with RBI, Government of India, police, NCRP, or any bank. Always confirm steps with your bank and <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>. Emergency: <a href="tel:112">112</a> Â· Distress: Tele-MANAS <a href="tel:14416">14416</a>.
+  </footer>
+</main>
+
+<!-- 6-Tab Glass Bottom Navigation -->
+<nav class="bottom-nav no-print" aria-label="Screens">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" data-screen="home" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span id="navHome">Home</span>
+    </button>
+    <button class="nav-btn" data-screen="story" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      <span id="navStory">Story</span>
+    </button>
+    <button class="nav-btn" data-screen="plan" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="navPlan">Plan</span>
+    </button>
+    <button class="nav-btn" data-screen="papers" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span id="navPapers">Papers</span>
+    </button>
+    <button class="nav-btn" data-screen="trail" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+      <span id="navTrail">Trail</span>
+    </button>
+    <button class="nav-btn" data-screen="care" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span id="navCare">Care</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Modal 1: "Something Urgent Has Changed" -->
+<div class="modal-backdrop" id="urgentModal" role="dialog" aria-modal="true" aria-labelledby="urgentModalTitle">
+  <div class="modal-card">
+    <div class="card-title">
+      <span id="urgentModalTitle">What just changed?</span>
+      <button class="btn" id="closeUrgentModalBtn" type="button" style="min-height:42px; padding:6px 12px;">Close</button>
+    </div>
+    <p class="muted small" style="margin-bottom:12px;">We will preserve your completed steps and evidence while adapting to the new situation.</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="btn btn-danger" data-urgent="called_again" type="button">Scammer called or messaged again</button>
+      <button class="btn btn-danger" data-urgent="more_money" type="button">More money was just debited</button>
+      <button class="btn btn-danger" data-urgent="threats" type="button">Receiving threats / live video call / blackmail</button>
+      <button class="btn btn-danger" data-urgent="account_locked" type="button">SIM stopped working / account locked</button>
+      <button class="btn" data-urgent="clear_override" type="button">Clear urgent banner (situation calm)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: "Show What AI Will See" Privacy Consent Panel -->
+<div class="modal-backdrop" id="aiConsentModal" role="dialog" aria-modal="true" aria-labelledby="aiConsentTitle">
+  <div class="modal-card">
+    <div class="card-title">
+      <span id="aiConsentTitle">Show What AI Will See (Privacy Consent)</span>
+      <button class="btn" id="closeAiConsentBtn" type="button" style="min-height:42px; padding:6px 12px;">Cancel</button>
+    </div>
+    <p class="muted small">Review the exact payload before sending to Gemini via our stateless proxy:</p>
+    <div class="draft-box" id="aiPayloadPreview"></div>
+    <div id="aiImageConsentWrap" style="display:none;">
+      <div class="alert-box alert-warn">
+        <strong>Image Privacy Warning:</strong> Text OTPs are auto-redacted, but OTPs/PINs visible inside screenshot pixels are <strong>not</strong> automatically masked. Only send the image if no secret codes are visible.
+      </div>
+      <label class="check-inline">
+        <input type="checkbox" id="sendTextOnlyFlag" />
+        <span>Send redacted text only (do NOT send the screenshot image to AI)</span>
+      </label>
+    </div>
+    <div class="btn-row" style="margin-top:14px;">
+      <button class="btn btn-primary" id="confirmSendAiBtn" type="button">I Consent â€” Send to AI</button>
+      <button class="btn" id="declineUseOfflineBtn" type="button">Don't Send â€” Use Offline Rules</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".animate-on-scroll").forEach((node) => io.observe(node));
+  } else {
+    document.querySelectorAll(".animate-on-scroll").forEach((node) => node.classList.add("animate"));
+  }
+
+  const BASE_GH = window.GOLDENHOUR || {};
+  const TODAY_ISO = new Date().toISOString().split("T")[0];
+  const STORAGE_KEY = "goldenhour_case_v3";
+  const IS_FILE_PROTOCOL = window.location.protocol === "file:";
+  const URL_PARAMS = new URLSearchParams(window.location.search);
+  let IS_JUDGE = URL_PARAMS.get("judge") === "1";
+
+  const CONFIG = {
+    USE_DEMO_MODE: IS_FILE_PROTOCOL,
+    PROXY_URL: "/.netlify/functions/gemini",
+    SCHEMA_VERSION: 3
+  };
+
+  const EXTRA_PLAYBOOKS = {
+    malicious_apk: {
+      name: "Malicious APK (RTO Challan / PM Kisan / Bank APK)",
+      iscm: "ISCM: FIN Â· ATT&CK T1660 (Mobile)",
+      calmMode: false,
+      steps: [
+        { title: "Turn on Airplane Mode immediately", why: "Cuts off silent SMS/OTP forwarding malware so attackers cannot drain accounts." },
+        { title: "Call 1930 & your bank from a DIFFERENT phone", why: "Freeze UPI, cards, and net-banking immediately before more debits happen." },
+        { title: "Uninstall the unknown APK & revoke Accessibility/SMS permissions", why: "Check Settings -> Apps for recently installed apps with blank names or 'Challan/Kisan/Bank'." },
+        { title: "Change banking & email passwords from another clean device", why: "Assume credentials typed on the infected phone were captured." },
+        { title: "Back up photos, then factory-reset the phone & file on NCRP", why: "Banking trojans hide deep in Android; a reset ensures full removal." }
+      ],
+      warnings: ["Do not turn mobile data or Wi-Fi back on until your bank accounts are frozen and the APK is removed."]
+    },
+    remote_access: {
+      name: "Remote-Access App Scam (AnyDesk / TeamViewer / QuickSupport)",
+      iscm: "ISCM: FIN Â· ATT&CK T1219",
+      calmMode: false,
+      steps: [
+        { title: "Disconnect Wi-Fi & mobile data right now", why: "Immediately kicks the scammer off your live screen." },
+        { title: "Uninstall AnyDesk / TeamViewer / RustDesk / QuickSupport", why: "Removes persistent unattended remote control." },
+        { title: "Call 1930 & your bank from another phone if any debit occurred", why: "Register a fraud dispute and request a beneficiary lien." },
+        { title: "Change UPI PIN, banking passwords & revoke unknown devices", why: "Lock out any session they observed on your screen." },
+        { title: "Report the caller number on Sanchar Saathi Chakshu & NCRP", why: "Helps block the scammer's telecom line." }
+      ],
+      warnings: ["No genuine bank, courier, or electricity board ever asks you to install a screen-sharing app."]
+    },
+    loan_app: {
+      name: "Illegal Loan-App Harassment & Morphed Photos",
+      iscm: "ISCM: NFIN Â· Extortion",
+      calmMode: true,
+      steps: [
+        { title: "Do NOT pay further extortion demands", why: "Paying illegal loan apps never stops harassment; they keep demanding more." },
+        { title: "Warn your close contacts proactively", why: "Send a short message: 'My phone was targeted by a fake loan app scamâ€”ignore any morphed messages.'" },
+        { title: "Save screenshots of threats, app name, UPI IDs & numbers", why: "Do not delete chats before capturing evidence for police." },
+        { title: "Uninstall the loan app & revoke Contacts/Gallery permissions", why: "Stops further contact-list harvesting." },
+        { title: "File on cybercrime.gov.in & call Tele-MANAS (14416) if stressed", why: "Report under Cyber Crime / Harassment; free emotional support is available 24x7." }
+      ],
+      warnings: ["Scammers may pose as 'recovery lawyers' offering to delete your photos for a feeâ€”block them."]
+    },
+    account_hijack: {
+      name: "WhatsApp / Social Media Account Hijack",
+      iscm: "ISCM: NFIN Â· Account Takeover",
+      calmMode: false,
+      steps: [
+        { title: "Warn friends & family on another channel immediately", why: "Hijackers message your contacts asking for urgent 'emergency' UPI transfers." },
+        { title: "Re-register WhatsApp with your SIM & enable Two-Step Verification", why: "Logs out the attacker; if locked out, email support@whatsapp.com with your number." },
+        { title: "Check Linked Devices & log out all unknown sessions", why: "Attackers often stay logged in via WhatsApp Web." },
+        { title: "Change email & social passwords and enable 2FA", why: "Prevents password-reset hijacking." },
+        { title: "Report on cybercrime.gov.in & Chakshu", why: "Documents impersonation in case any contact sends money." }
+      ],
+      warnings: ["Never share a 6-digit WhatsApp verification code or dial *21* / *401* call-forwarding codes."]
+    },
+    sim_swap: {
+      name: "SIM Swap / Lost Phone / Sudden 'No Signal'",
+      iscm: "ISCM: FIN Â· Telecom Hijack",
+      calmMode: false,
+      steps: [
+        { title: "Call your telecom operator immediately from another phone", why: "Verify if a duplicate SIM was issued without your consent and block it." },
+        { title: "Call your bank & 1930 immediately", why: "Freeze UPI/net-banking before attackers receive your bank OTPs on the swapped SIM." },
+        { title: "Block lost/stolen phone IMEI on Sanchar Saathi (CEIR)", why: "Prevents the stolen handset from working on Indian networks." },
+        { title: "Check TAFCOP (tafcop.sancharsaathi.gov.in) for unauthorized SIMs", why: "Report any mobile numbers issued in your name without consent." },
+        { title: "File on cybercrime.gov.in & lock Aadhaar biometrics", why: "Prevents misuse of your identity for new SIMs or AePS withdrawals." }
+      ],
+      warnings: ["Sudden 'No Service' after missed calls from unknown numbers is a classic SIM-swap warning sign."]
+    },
+    fake_support: {
+      name: "Fake Customer Care Number (Search Ad Scam)",
+      iscm: "ISCM: FIN Â· Impersonation",
+      calmMode: false,
+      steps: [
+        { title: "Hang up immediately & do not follow any SMS link", why: "The number found on search/maps was a scammer's fake helpline." },
+        { title: "Call 1930 & your bank using the number on the back of your card", why: "Only trust the number printed on your physical card or inside your official bank app." },
+        { title: "Reject all UPI collect requests & uninstall any app they suggested", why: "Fake support agents commonly push AnyDesk or 'refund collect' requests." },
+        { title: "Save call logs, fake number & debit UTR", why: "Needed for bank dispute and NCRP." },
+        { title: "Report the fake number on Sanchar Saathi Chakshu & NCRP", why: "Helps telecom authorities disconnect the scammer's number." }
+      ],
+      warnings: ["Never enter your UPI PIN or share an OTP to 'verify' or 'receive' a refund."]
+    },
+    qr_receive: {
+      name: "Receive-Money / QR Code / Marketplace Scam",
+      iscm: "ISCM: FIN Â· Collect Fraud",
+      calmMode: false,
+      steps: [
+        { title: "Stop scanning QR codes or entering your UPI PIN", why: "Golden rule: You NEVER enter your UPI PIN or scan a QR code to RECEIVE money." },
+        { title: "Call 1930 immediately if money was debited", why: "Provide the 12-digit UTR and suspect UPI ID to trigger a lien." },
+        { title: "Report to your bank via the official helpline on your card", why: "Register the fraud complaint and get a reference number." },
+        { title: "Screenshot the buyer/seller chat, QR code & payment receipt", why: "Preserves proof before the scammer deletes the listing." },
+        { title: "File on cybercrime.gov.in", why: "Submit your UTR, amount, and screenshots." }
+      ],
+      warnings: ["Scammers often say 'the first transfer failed, try once more with double amount'â€”hang up."]
+    },
+    voice_clone: {
+      name: "AI Voice Clone / 'Beta Emergency' Family Scam",
+      iscm: "ISCM: FIN Â· Social Engineering",
+      calmMode: true,
+      steps: [
+        { title: "Hang up & call your family member directly on their saved number", why: "Scammers clone voices or fake police/hospital emergencies to create panic." },
+        { title: "Verify using a private family question or code word", why: "An AI voice clone cannot answer a personal memory only your family knows." },
+        { title: "If money was already sent, call 1930 & your bank immediately", why: "Give the UTR and beneficiary account to attempt a freeze." },
+        { title: "Report the caller number on Sanchar Saathi Chakshu", why: "Flags the spoofed/scam number." },
+        { title: "File on cybercrime.gov.in if money was lost", why: "Lock the official complaint with your acknowledgement number." }
+      ],
+      warnings: ["Never transfer money because of an urgent voice call without independent callback verification."]
+    },
+    pre_loss: {
+      name: "Pre-Loss Protection (Shared OTP / Link / App â€” No Debit Yet)",
+      iscm: "ISCM: PREV Â· Containment",
+      calmMode: false,
+      steps: [
+        { title: "Temporarily block/freeze your card & UPI in your official bank app", why: "Stops any delayed unauthorized debit before it happens." },
+        { title: "If you installed an app or clicked a link, turn off internet & uninstall it", why: "Prevents background OTP theft or remote control." },
+        { title: "Change your UPI PIN, net-banking & email passwords", why: "Invalidates any credentials the scammer may have captured." },
+        { title: "Monitor SMS & bank statement for the next 48 hours", why: "If any unauthorized debit appears, call 1930 and your bank immediately." },
+        { title: "Report the suspicious number/link on Sanchar Saathi Chakshu", why: "Helps protect others even when no money was lost." }
+      ],
+      warnings: ["You caught this in time. Ignore any follow-up call claiming 'your account will be blocked unless you share another OTP'."]
+    }
+  };
+
+  const PLAYBOOKS = Object.assign({}, BASE_GH.PLAYBOOKS || {}, EXTRA_PLAYBOOKS);
+
+  const EXTRA_TRIGGERS = {
+    malicious_apk: [".apk", "challan.apk", "pm kisan", "kisan.apk", "rto challan", "install app"],
+    remote_access: ["anydesk", "teamviewer", "quicksupport", "rustdesk", "screen share"],
+    loan_app: ["loan app", "morphed", "harass", "contacts list", "recovery agent loan"],
+    account_hijack: ["whatsapp hacked", "account hacked", "instagram hacked", "6 digit code", "*21*", "*401*"],
+    sim_swap: ["no signal", "sim swap", "sim blocked", "phone stolen", "phone lost", "no service"],
+    fake_support: ["google number", "customer care number", "helpline from google", "fake customer care"],
+    qr_receive: ["scan qr to receive", "enter upi pin to receive", "olx", "army officer", "receive money qr"],
+    voice_clone: ["voice clone", "ai voice", "beta emergency", "son arrested", "accident hospital money"],
+    pre_loss: ["no money lost", "didn't lose money", "paisa nahi gaya", "clicked link", "shared otp but"]
+  };
+
+  const LANG_PACK = {
+    en: {
+      htmlLang: "en", speechLang: "en-IN",
+      heroH1: "Scam happened or worried right now? Pick what matches best.",
+      heroSub: "Fast reporting helps banks place lien alerts earlier. Everything stays private on your device.",
+      btnLive: "Scammer is on the line now", btnLiveSub: "Fake CBI/police call, threats, or live screen-share",
+      btnMoney: "Money was debited", btnMoneySub: "UPI, card, QR, job, or trading scam",
+      btnPreloss: "Shared OTP / link / app â€” no debit yet", btnPrelossSub: "Stop damage before any money moves",
+      btnBlackmail: "Photo, video, or loan-app threat", btnBlackmailSub: "Sextortion, morphed photos, or harassment",
+      prevTitle: "Check Before You Pay (Suspicious Message?)",
+      nav: ["Home", "Story", "Plan", "Papers", "Trail", "Care"],
+      callScript: (bank, amt, utr) =>
+`"Hello, I am reporting an urgent cyber fraud transaction from my ${bank} account.
+1. Amount debited: ${amt}.
+2. Transaction UTR / Ref: ${utr}.
+3. Please block my compromised UPI/card immediately, mark this as an unauthorised fraud transaction, and trigger a lien/freeze on the beneficiary account.
+4. Please give me my complaint reference number via SMS right now."`
+    },
+    hinglish: {
+      htmlLang: "hi-Latn", speechLang: "hi-IN",
+      heroH1: "Scam hua hai ya abhi darr lag raha hai? Jo match kare uspe tap karo.",
+      heroSub: "Jaldi report karne se bank ko paise freeze karne ka mauka milta hai. Sab data sirf aapke phone mein rehta hai.",
+      btnLive: "Scammer abhi line par hai", btnLiveSub: "Fake CBI/police call, dhamki, ya screen-share",
+      btnMoney: "Paisa account se kat gaya", btnMoneySub: "UPI, card, QR, job ya trading scam",
+      btnPreloss: "OTP / link / app diya â€” paisa nahi gaya", btnPrelossSub: "Paisa katne se pehle account bachao",
+      btnBlackmail: "Photo, video ya loan-app ki dhamki", btnBlackmailSub: "Sextortion, morphed photo ya harassment",
+      prevTitle: "Paise Bhejne Se Pehle Check Karo",
+      nav: ["Home", "Story", "Plan", "Papers", "Trail", "Care"],
+      callScript: (bank, amt, utr) =>
+`"Namaste, mere ${bank} account se urgent cyber fraud transaction hua hai.
+1. Kitna paisa kata: ${amt}.
+2. Transaction UTR / Ref number: ${utr}.
+3. Kripya mera UPI/card turant block karein, isey unauthorised fraud mark karein aur beneficiary account par lien/freeze lagwayein.
+4. Kripya mujhe SMS par complaint reference number abhi dijiye."`
+    },
+    hi: {
+      htmlLang: "hi", speechLang: "hi-IN",
+      heroH1: "à¤•à¥à¤¯à¤¾ à¤…à¤­à¥€ à¤¸à¥à¤•à¥ˆà¤® à¤¹à¥à¤† à¤¹à¥ˆ à¤¯à¤¾ à¤¶à¤• à¤¹à¥ˆ? à¤œà¥‹ à¤¸à¤¹à¥€ à¤²à¤—à¥‡ à¤‰à¤¸ à¤ªà¤° à¤Ÿà¥ˆà¤ª à¤•à¤°à¥‡à¤‚à¥¤",
+      heroSub: "à¤œà¤²à¥à¤¦à¥€ à¤°à¤¿à¤ªà¥‹à¤°à¥à¤Ÿ à¤•à¤°à¤¨à¥‡ à¤¸à¥‡ à¤¬à¥ˆà¤‚à¤• à¤•à¥‹ à¤ªà¥ˆà¤¸à¥‡ à¤¹à¥‹à¤²à¥à¤¡ à¤•à¤°à¤¨à¥‡ à¤®à¥‡à¤‚ à¤®à¤¦à¤¦ à¤®à¤¿à¤²à¤¤à¥€ à¤¹à¥ˆà¥¤ à¤†à¤ªà¤•à¤¾ à¤¡à¥‡à¤Ÿà¤¾ à¤¸à¤¿à¤°à¥à¤« à¤†à¤ªà¤•à¥‡ à¤«à¥‹à¤¨ à¤®à¥‡à¤‚ à¤°à¤¹à¤¤à¤¾ à¤¹à¥ˆà¥¤",
+      btnLive: "à¤¸à¥à¤•à¥ˆà¤®à¤° à¤…à¤­à¥€ à¤•à¥‰à¤² à¤ªà¤° à¤¹à¥ˆ", btnLiveSub: "à¤¨à¤•à¤²à¥€ CBI/à¤ªà¥à¤²à¤¿à¤¸ à¤•à¥‰à¤², à¤§à¤®à¤•à¥€ à¤¯à¤¾ à¤¸à¥à¤•à¥à¤°à¥€à¤¨-à¤¶à¥‡à¤¯à¤°",
+      btnMoney: "à¤ªà¥ˆà¤¸à¥‡ à¤•à¤Ÿ à¤—à¤ à¤¹à¥ˆà¤‚", btnMoneySub: "UPI, à¤•à¤¾à¤°à¥à¤¡, QR, à¤œà¥‰à¤¬ à¤¯à¤¾ à¤Ÿà¥à¤°à¥‡à¤¡à¤¿à¤‚à¤— à¤¸à¥à¤•à¥ˆà¤®",
+      btnPreloss: "OTP/à¤²à¤¿à¤‚à¤•/à¤à¤ª à¤¦à¤¿à¤¯à¤¾ â€” à¤ªà¥ˆà¤¸à¥‡ à¤¨à¤¹à¥€à¤‚ à¤•à¤Ÿà¥‡", btnPrelossSub: "à¤¨à¥à¤•à¤¸à¤¾à¤¨ à¤¹à¥‹à¤¨à¥‡ à¤¸à¥‡ à¤ªà¤¹à¤²à¥‡ à¤–à¤¾à¤¤à¤¾ à¤¸à¥à¤°à¤•à¥à¤·à¤¿à¤¤ à¤•à¤°à¥‡à¤‚",
+      btnBlackmail: "à¤«à¥‹à¤Ÿà¥‹, à¤µà¥€à¤¡à¤¿à¤¯à¥‹ à¤¯à¤¾ à¤²à¥‹à¤¨-à¤à¤ª à¤•à¥€ à¤§à¤®à¤•à¥€", btnBlackmailSub: "à¤¬à¥à¤²à¥ˆà¤•à¤®à¥‡à¤², à¤®à¥‰à¤°à¥à¤«à¥à¤¡ à¤«à¥‹à¤Ÿà¥‹ à¤¯à¤¾ à¤‰à¤¤à¥à¤ªà¥€à¤¡à¤¼à¤¨",
+      prevTitle: "à¤ªà¥ˆà¤¸à¥‡ à¤­à¥‡à¤œà¤¨à¥‡ à¤¸à¥‡ à¤ªà¤¹à¤²à¥‡ à¤¸à¤‚à¤¦à¥‡à¤¶ à¤œà¤¾à¤‚à¤šà¥‡à¤‚",
+      nav: ["à¤¹à¥‹à¤®", "à¤µà¤¿à¤µà¤°à¤£", "à¤ªà¥à¤²à¤¾à¤¨", "à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼", "à¤Ÿà¥à¤°à¥‡à¤²", "à¤®à¤¦à¤¦"],
+      callScript: (bank, amt, utr) =>
+`"à¤¨à¤®à¤¸à¥à¤¤à¥‡, à¤®à¥‡à¤°à¥‡ ${bank} à¤–à¤¾à¤¤à¥‡ à¤¸à¥‡ à¤¤à¥à¤°à¤‚à¤¤ à¤¸à¤¾à¤‡à¤¬à¤° à¤«à¥à¤°à¥‰à¤¡ à¤²à¥‡à¤¨à¤¦à¥‡à¤¨ à¤¹à¥à¤† à¤¹à¥ˆà¥¤
+1. à¤•à¤Ÿà¥€ à¤¹à¥à¤ˆ à¤°à¤¾à¤¶à¤¿: ${amt}à¥¤
+2. à¤Ÿà¥à¤°à¤¾à¤‚à¤œà¥ˆà¤•à¥à¤¶à¤¨ UTR / à¤°à¥‡à¤«à¤°à¥‡à¤‚à¤¸ à¤¨à¤‚à¤¬à¤°: ${utr}à¥¤
+3. à¤•à¥ƒà¤ªà¤¯à¤¾ à¤®à¥‡à¤°à¤¾ UPI/à¤•à¤¾à¤°à¥à¤¡ à¤¤à¥à¤°à¤‚à¤¤ à¤¬à¥à¤²à¥‰à¤• à¤•à¤°à¥‡à¤‚, à¤‡à¤¸à¥‡ à¤…à¤¨à¤§à¤¿à¤•à¥ƒà¤¤ à¤«à¥à¤°à¥‰à¤¡ à¤¦à¤°à¥à¤œ à¤•à¤°à¥‡à¤‚ à¤”à¤° à¤²à¤¾à¤­à¤¾à¤°à¥à¤¥à¥€ à¤–à¤¾à¤¤à¥‡ à¤ªà¤° à¤²à¤¿à¤¯à¤¨/à¤«à¥à¤°à¥€à¤œ à¤²à¤—à¤¾à¤à¤‚à¥¤
+4. à¤•à¥ƒà¤ªà¤¯à¤¾ à¤®à¥à¤à¥‡ à¤…à¤­à¥€ SMS à¤¦à¥à¤µà¤¾à¤°à¤¾ à¤¶à¤¿à¤•à¤¾à¤¯à¤¤ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤¦à¥‡à¤‚à¥¤"`
+    },
+    kn: {
+      htmlLang: "kn", speechLang: "kn-IN",
+      heroH1: "à²ˆà²— à²µà²‚à²šà²¨à³†à²¯à²¾à²—à²¿à²¦à³†à²¯à³‡ à²…à²¥à²µà²¾ à²…à²¨à³à²®à²¾à²¨à²µà²¿à²¦à³†à²¯à³‡? à²¸à²°à²¿à²¯à²¾à²¦ à²†à²¯à³à²•à³†à²¯à²¨à³à²¨à³ à²’à²¤à³à²¤à²¿à²°à²¿.",
+      heroSub: "à²¤à²•à³à²·à²£ à²¦à³‚à²°à³ à²¨à³€à²¡à²¿à²¦à²°à³† à²¬à³à²¯à²¾à²‚à²•à³ à²¹à²£à²µà²¨à³à²¨à³ à²¤à²¡à³†à²¯à²²à³ à²¸à²¹à²¾à²¯à²µà²¾à²—à³à²¤à³à²¤à²¦à³†. à²¨à²¿à²®à³à²® à²®à²¾à²¹à²¿à²¤à²¿ à²¨à²¿à²®à³à²® à²«à³‹à²¨à³â€Œà²¨à²²à³à²²à²¿à²¯à³‡ à²‡à²°à³à²¤à³à²¤à²¦à³†.",
+      btnLive: "à²µà²‚à²šà²•à²°à³ à²ˆà²— à²•à²°à³†à²¯à²²à³à²²à²¿à²¦à³à²¦à²¾à²°à³†", btnLiveSub: "à²¨à²•à²²à²¿ CBI/à²ªà³Šà²²à³€à²¸à³ à²•à²°à³†, à²¬à³†à²¦à²°à²¿à²•à³† à²…à²¥à²µà²¾ à²¸à³à²•à³à²°à³€à²¨à³ à²¶à³‡à²°à³",
+      btnMoney: "à²¹à²£ à²•à²¡à²¿à²¤à²µà²¾à²—à²¿à²¦à³†", btnMoneySub: "UPI, à²•à²¾à²°à³à²¡à³, QR, à²‰à²¦à³à²¯à³‹à²— à²…à²¥à²µà²¾ à²Ÿà³à²°à³‡à²¡à²¿à²‚à²—à³ à²µà²‚à²šà²¨à³†",
+      btnPreloss: "OTP / à²²à²¿à²‚à²•à³ / à²†à³à²¯à²ªà³ à²¹à²‚à²šà²¿à²¦à³à²¦à³‡à²¨à³† â€” à²¹à²£ à²¹à³‹à²—à²¿à²²à³à²²", btnPrelossSub: "à²¹à²£ à²¹à³‹à²—à³à²µ à²®à³à²¨à³à²¨ à²–à²¾à²¤à³† à²¸à³à²°à²•à³à²·à²¿à²¤à²—à³Šà²³à²¿à²¸à²¿",
+      btnBlackmail: "à²«à³‹à²Ÿà³‹, à²µà³€à²¡à²¿à²¯à³Š à²…à²¥à²µà²¾ à²²à³‹à²¨à³-à²†à³à²¯à²ªà³ à²¬à³†à²¦à²°à²¿à²•à³†", btnBlackmailSub: "à²¬à³à²²à³à²¯à²¾à²•à³â€Œà²®à³‡à²²à³ à²…à²¥à²µà²¾ à²•à²¿à²°à³à²•à³à²³",
+      prevTitle: "à²¹à²£ à²•à²³à³à²¹à²¿à²¸à³à²µ à²®à³à²¨à³à²¨ à²ªà²°à²¿à²¶à³€à²²à²¿à²¸à²¿",
+      nav: ["à²¹à³‹à²®à³", "à²µà²¿à²µà²°", "à²ªà³à²²à²¾à²¨à³", "à²ªà²¤à³à²°", "à²Ÿà³à²°à³‡à²²à³", "à²¸à²¹à²¾à²¯"],
+      callScript: (bank, amt, utr) =>
+`"à²¨à²®à²¸à³à²•à²¾à²°, à²¨à²¨à³à²¨ ${bank} à²–à²¾à²¤à³†à²¯à²¿à²‚à²¦ à²¤à³à²°à³à²¤à³ à²¸à³ˆà²¬à²°à³ à²µà²‚à²šà²¨à³† à²µà²¹à²¿à²µà²¾à²Ÿà³ à²¨à²¡à³†à²¦à²¿à²¦à³†.
+1. à²•à²¡à²¿à²¤à²µà²¾à²¦ à²®à³Šà²¤à³à²¤: ${amt}.
+2. UTR / à²µà²¹à²¿à²µà²¾à²Ÿà³ à²¸à²‚à²–à³à²¯à³†: ${utr}.
+3. à²¦à²¯à²µà²¿à²Ÿà³à²Ÿà³ à²¨à²¨à³à²¨ UPI/à²•à²¾à²°à³à²¡à³ à²¤à²•à³à²·à²£ à²¬à³à²²à²¾à²•à³ à²®à²¾à²¡à²¿, à²‡à²¦à²¨à³à²¨à³ à²…à²¨à²§à²¿à²•à³ƒà²¤ à²µà²‚à²šà²¨à³† à²Žà²‚à²¦à³ à²¦à²¾à²–à²²à²¿à²¸à²¿ à²®à²¤à³à²¤à³ à²¹à²£ à²¹à³‹à²¦ à²–à²¾à²¤à³†à²¯à²¨à³à²¨à³ à²«à³à²°à³€à²œà³ à²®à²¾à²¡à²¿.
+4. à²¦à²¯à²µà²¿à²Ÿà³à²Ÿà³ SMS à²®à³‚à²²à²• à²¦à³‚à²°à³ à²¸à²‚à²–à³à²¯à³†à²¯à²¨à³à²¨à³ à²ˆà²—à²²à³‡ à²¨à³€à²¡à²¿."`
+    }
+  };
+
+  function parseAmount(val) {
+    if (val === null || val === undefined) return null;
+    const cleaned = String(val).replace(/[â‚¹,\s]|rs\.?|inr/gi, "").trim();
+    if (!cleaned || !/^\d+(\.\d+)?$/.test(cleaned)) return null;
+    const num = Number(cleaned);
+    return Number.isFinite(num) && num > 0 ? num : null;
+  }
+
+  function formatRupees(val, fallback = "[Amount not entered]") {
+    const num = parseAmount(val);
+    return num !== null ? `Rs ${num.toLocaleString("en-IN")}` : fallback;
+  }
+
+  function fastHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i += 2) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(16);
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function redactText(raw) {
+    return typeof BASE_GH.redactSecrets === "function" ? BASE_GH.redactSecrets(raw) : { clean: raw, redacted: false };
+  }
+
+  function extractFields(text) {
+    return typeof BASE_GH.extractFromText === "function" ? BASE_GH.extractFromText(text) : { amount: "", utr: "", upi: "", phone: "", urls: [] };
+  }
+
+  function defaultState(lang = "en", senior = false) {
+    return {
+      schemaVersion: CONFIG.SCHEMA_VERSION,
+      langPicked: false, lang, senior,
+      scamType: "upi_otp", confidence: "medium", matchedTriggers: [], urgentBanner: "",
+      dontKnow: false, helperMode: false, missingSmsAlert: false, story: "",
+      evidence: { bankName: "", amount: "", utr: "", complaintRef: "", upi: "", phone: "", date: TODAY_ISO, time: "", urls: [], imageHash: "", imageName: "" },
+      transactions: [], uploadedImageHashes: [], customWarnings: [], checkedSteps: {}, selectedBankIdx: 0, lastSavedAt: null
+    };
+  }
+
+  let state = defaultState();
+  let uploadedImageBase64 = "";
+  let elapsedInterval = null;
+  let callTimerInterval = null;
+  let callSeconds = 0;
+  let recognition = null;
+  let autosaveTimer = null;
+
+  function migrateState(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== "object") return base;
+    const ev = (raw.evidence && typeof raw.evidence === "object") ? raw.evidence : {};
+    return {
+      ...base, ...raw,
+      schemaVersion: CONFIG.SCHEMA_VERSION,
+      lang: LANG_PACK[raw.lang] ? raw.lang : "en",
+      senior: Boolean(raw.senior),
+      scamType: PLAYBOOKS[raw.scamType] ? raw.scamType : "upi_otp",
+      evidence: { ...base.evidence, ...ev, urls: Array.isArray(ev.urls) ? ev.urls : [] },
+      transactions: Array.isArray(raw.transactions) ? raw.transactions.slice(0, 20) : [],
+      uploadedImageHashes: Array.isArray(raw.uploadedImageHashes) ? raw.uploadedImageHashes.slice(-20) : [],
+      customWarnings: Array.isArray(raw.customWarnings) ? raw.customWarnings.slice(0, 8) : [],
+      checkedSteps: (raw.checkedSteps && typeof raw.checkedSteps === "object") ? raw.checkedSteps : {}
+    };
+  }
+
+  function saveState() {
+    state.schemaVersion = CONFIG.SCHEMA_VERSION;
+    state.lastSavedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    updateSaveMeta();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) { showToast("Storage full/restricted â€” keeping case in active memory."); }
+  }
+
+  function scheduleAutosave() {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => { syncInputsToState(); saveState(); }, 250);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("goldenhour_case_v2");
+      if (raw) state = migrateState(JSON.parse(raw));
+    } catch (e) {
+      state = defaultState();
+      showToast("Recovered cleanly from corrupted local save.");
+    }
+  }
+
+  function updateSaveMeta() {
+    const online = navigator.onLine !== false;
+    const stamp = state.lastSavedAt ? `Saved locally ${state.lastSavedAt}` : "Autosave ready";
+    const helper = state.helperMode ? " Â· Helper Mode" : "";
+    document.getElementById("saveMeta").textContent = `${stamp} Â· ${online ? "Online" : "Offline Ready"} Â· Draft only (not submitted)${helper}`;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(window.__ghToast);
+    window.__ghToast = setTimeout(() => { t.style.display = "none"; }, 2600);
+  }
+
+  function runOfflineTriage(story) {
+    const s = (story || "").toLowerCase();
+    const baseRules = (BASE_GH.TRIAGE_RULES && BASE_GH.TRIAGE_RULES.triage_triggers) || {};
+    const protective = (BASE_GH.TRIAGE_RULES && BASE_GH.TRIAGE_RULES.protective_negatives) || ["do not share", "never share", "will never ask", "à¤¸à¤¾à¤à¤¾ à¤¨ à¤•à¤°à¥‡à¤‚"];
+    const hasProtective = protective.some(p => s.includes(p));
+    const hasLoss = /(debited|lost|transferred|cut|blocked|warrant|arrest|anydesk|paid|scam|kat gaya|bheja)/.test(s);
+    const isBenignAlert = hasProtective && !hasLoss;
+
+    const allTriggerMap = Object.assign({}, baseRules, EXTRA_TRIGGERS);
+    const priorityOrder = ["digital_arrest", "sextortion", "loan_app", "malicious_apk", "remote_access", "sim_swap", "account_hijack", "voice_clone", "fake_support", "qr_receive", "fake_investment", "fake_job", "parcel_sms", "pre_loss", "upi_otp"];
+
+    for (const key of priorityOrder) {
+      const hits = (allTriggerMap[key] || []).filter(kw => s.includes(kw));
+      if (hits.length) return { scam_type: PLAYBOOKS[key] ? key : "upi_otp", matched: hits, confidence: hits.length >= 2 ? "high" : "medium", isBenignAlert };
+    }
+    return { scam_type: "upi_otp", matched: [], confidence: "low", isBenignAlert };
+  }
+
+  function checkBeforeYouPay(msg) {
+    const raw = (msg || "").trim();
+    if (!raw) return null;
+    const { clean } = redactText(raw);
+    const s = clean.toLowerCase();
+    const tri = runOfflineTriage(clean);
+    const redFlags = [];
+    if (/(enter.*pin|upi pin.*receive|scan qr.*receive)/.test(s)) redFlags.push("Asks for UPI PIN or QR scan to RECEIVE money (100% scam)");
+    if (/(processing fee|registration fee|withdrawal tax|unlock fee|customs fee)/.test(s)) redFlags.push("Demands an advance fee or tax to release money");
+    if (/(anydesk|teamviewer|quicksupport|\.apk)/.test(s)) redFlags.push("Asks to install a remote-access app or APK file");
+    if (/(cbi|digital arrest|arrest warrant|safe account|kisi ko mat batana)/.test(s)) redFlags.push("Fake police/agency threat or isolation tactic");
+    if (/(guaranteed return|double your money|40%|vip telegram|prepaid task)/.test(s)) redFlags.push("Unrealistic guaranteed returns or prepaid task bait");
+    if (/(electricity.*disconnect|bijli.*cut|kyc.*expire|account.*block.*today)/.test(s)) redFlags.push("Artificial urgency threat (bill cut / KYC block)");
+    if (/https?:\/\/|bit\.ly|tinyurl/.test(s)) redFlags.push("Contains an external link â€” do not tap");
+
+    if (tri.isBenignAlert && !redFlags.length) {
+      return { level: "safe", title: "Likely Genuine Bank Safety Alert", flags: ["Contains protective bank wording ('never share OTP') with no scam request."], doNot: "Still never share any OTP or PIN with anyone who calls." };
+    }
+    if (redFlags.length >= 2 || tri.matched.length >= 1) {
+      return { level: "danger", title: `HIGH RISK â€” Likely Scam (${PLAYBOOKS[tri.scam_type].name})`, flags: redFlags.length ? redFlags : [`Matched scam triggers: ${tri.matched.join(", ")}`], doNot: "DO NOT pay, DO NOT scan QR, DO NOT share OTP/PIN, and DO NOT install any app." };
+    }
+    return { level: "warn", title: "CAUTION â€” Verify Independently Before Paying", flags: ["No obvious scam keyword matched, but unknown payment requests still carry risk."], doNot: "Verify by calling the person/organization on an official saved number â€” never the number inside the message." };
+  }
+
+  function detectContradictions() {
+    const s = (state.story || "").toLowerCase();
+    const issues = [];
+    const saysSent = /\b(sent money|transferred|debited|paid|paise bheje|bhej diya)\b/.test(s);
+    const saysNoSend = /\b(didn'?t send|did not send|no money sent|paisa nahi gaya)\b/.test(s);
+    if (saysSent && saysNoSend) issues.push("Conflicting statement: Story mentions both sending money and not sending money. Please clarify whether a debit occurred.");
+    if (saysSent && parseAmount(state.evidence.amount) === null && !state.dontKnow) issues.push("Amount missing: You mentioned a transfer, but no valid numeric amount is entered yet (we will not guess it).");
+    if (state.evidence.date && state.evidence.date > TODAY_ISO) issues.push("Date check: Incident date is set in the future. Please verify.");
+    return issues;
+  }
+
+  function go(screenId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen-" + screenId).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.screen === screenId));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (screenId === "story") renderTxnList();
+    if (screenId === "plan") renderPlan();
+    if (screenId === "papers") renderPapersScreen();
+    if (screenId === "trail") renderTrailScreen();
+    if (screenId === "care") renderCareScreen();
+  }
+
+  function setLanguage(lang, markPicked = true) {
+    const pack = LANG_PACK[lang] || LANG_PACK.en;
+    state.lang = lang;
+    if (markPicked) { state.langPicked = true; document.getElementById("firstLangCard").style.display = "none"; }
+    document.documentElement.lang = pack.htmlLang;
+    document.getElementById("langSelect").value = lang;
+    document.getElementById("t-hero-h1").textContent = pack.heroH1;
+    document.getElementById("t-hero-sub").textContent = pack.heroSub;
+    document.getElementById("t-btn-live").textContent = pack.btnLive;
+    document.getElementById("t-btn-live-sub").textContent = pack.btnLiveSub;
+    document.getElementById("t-btn-money").textContent = pack.btnMoney;
+    document.getElementById("t-btn-money-sub").textContent = pack.btnMoneySub;
+    document.getElementById("t-btn-preloss").textContent = pack.btnPreloss;
+    document.getElementById("t-btn-preloss-sub").textContent = pack.btnPrelossSub;
+    document.getElementById("t-btn-blackmail").textContent = pack.btnBlackmail;
+    document.getElementById("t-btn-blackmail-sub").textContent = pack.btnBlackmailSub;
+    document.getElementById("t-prev-title").textContent = pack.prevTitle;
+    const navIds = ["navHome", "navStory", "navPlan", "navPapers", "navTrail", "navCare"];
+    navIds.forEach((id, i) => { document.getElementById(id).textContent = pack.nav[i]; });
+    saveState();
+    if (document.getElementById("screen-plan").classList.contains("active")) renderCallScript();
+  }
+
+  function updateElapsedTime() {
+    const clock = document.getElementById("elapsedClock");
+    const banner = document.getElementById("elapsedBanner");
+    const pb = PLAYBOOKS[state.scamType] || PLAYBOOKS.upi_otp;
+    if (pb.calmMode) {
+      banner.classList.add("calm"); clock.textContent = "CALM MODE";
+      document.getElementById("elapsedSubtitle").textContent = "Take a breath. No agency arrests on video call. Follow one step at a time.";
+      return;
+    }
+    banner.classList.remove("calm");
+    document.getElementById("elapsedSubtitle").textContent = "Time since incident â€” faster reporting improves freeze chances";
+    if (!state.evidence.date) { clock.textContent = "Set date/time in Story"; return; }
+    const dt = new Date(`${state.evidence.date}T${state.evidence.time || "00:00"}:00`);
+    if (Number.isNaN(dt.getTime())) { clock.textContent = "Time not set"; return; }
+    const diffMs = Date.now() - dt.getTime();
+    if (diffMs < 0) { clock.textContent = "Future date â€” check"; return; }
+    const mins = Math.floor(diffMs / 60000);
+    if (!state.evidence.time) { const days = Math.floor(mins / 1440); clock.textContent = days === 0 ? "Today (add time in Story)" : `${days} day(s) ago`; return; }
+    if (mins < 60) clock.textContent = `${mins} min since incident`;
+    else if (mins < 1440) clock.textContent = `${Math.floor(mins / 60)}h ${mins % 60}m since incident`;
+    else clock.textContent = `${Math.floor(mins / 1440)}d ${Math.floor((mins % 1440) / 60)}h since incident`;
+  }
+
+  function renderCallScript() {
+    const pack = LANG_PACK[state.lang] || LANG_PACK.en;
+    document.getElementById("cheatCardText").textContent = pack.callScript(state.evidence.bankName || "[Your Bank Name]", formatRupees(state.evidence.amount, "[amount]"), state.evidence.utr || "[12-digit UTR]");
+    document.getElementById("postCallComplaintRef").value = state.evidence.complaintRef || "";
+  }
+
+  function renderPlan() {
+    const pb = PLAYBOOKS[state.scamType] || PLAYBOOKS.upi_otp;
+    document.getElementById("planScamName").textContent = pb.name;
+    document.getElementById("planIscmTag").textContent = pb.iscm || "ISCM";
+    document.getElementById("planConfBadge").textContent = `Confidence: ${state.confidence.toUpperCase()}`;
+    document.getElementById("distressCard").style.display = ["digital_arrest", "sextortion", "loan_app"].includes(state.scamType) ? "block" : "none";
+
+    const urgentEl = document.getElementById("urgentOverrideNotice");
+    urgentEl.style.display = state.urgentBanner ? "block" : "none";
+    urgentEl.textContent = state.urgentBanner || "";
+
+    const issues = detectContradictions();
+    const cEl = document.getElementById("planContradictionAlert");
+    cEl.style.display = issues.length ? "block" : "none";
+    cEl.textContent = issues.join(" ");
+
+    const wrap = document.getElementById("checklistWrap");
+    wrap.textContent = "";
+    let doneCount = 0, firstPendingIdx = -1;
+    pb.steps.forEach((step, idx) => {
+      const key = `${state.scamType}_${idx}`;
+      const isDone = Boolean(state.checkedSteps[key]);
+      if (isDone) doneCount++;
+      else if (firstPendingIdx === -1) firstPendingIdx = idx;
+
+      const label = el("label", "step-item" + (isDone ? " done" : ""));
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = isDone;
+      cb.addEventListener("change", () => { state.checkedSteps[key] = cb.checked; saveState(); renderPlan(); });
+      const textWrap = document.createElement("div");
+      textWrap.appendChild(el("div", "small", `Step ${idx + 1}`));
+      textWrap.appendChild(el("strong", "", step.title));
+      textWrap.appendChild(el("div", "muted small", step.why));
+      label.appendChild(cb); label.appendChild(textWrap);
+      wrap.appendChild(label);
+    });
+
+    document.getElementById("progressPill").textContent = `${doneCount} / ${pb.steps.length} Done`;
+    const markBtn = document.getElementById("markFocusDoneBtn");
+    if (firstPendingIdx === -1) {
+      document.getElementById("focusStepBadge").textContent = "All Steps Complete";
+      document.getElementById("focusStepTitle").textContent = "You completed every step in this checklist.";
+      document.getElementById("focusStepWhy").textContent = "Open 'Papers' next to check your complaint quality and save/print your PDF.";
+      markBtn.style.display = "none";
+    } else {
+      const st = pb.steps[firstPendingIdx];
+      document.getElementById("focusStepBadge").textContent = `Current Action Â· Step ${firstPendingIdx + 1} of ${pb.steps.length}`;
+      document.getElementById("focusStepTitle").textContent = st.title;
+      document.getElementById("focusStepWhy").textContent = `Why this matters: ${st.why}`;
+      markBtn.style.display = "inline-flex";
+      markBtn.onclick = () => { state.checkedSteps[`${state.scamType}_${firstPendingIdx}`] = true; saveState(); renderPlan(); };
+    }
+    renderCallScript();
+    updateElapsedTime();
+    clearInterval(elapsedInterval);
+    elapsedInterval = setInterval(updateElapsedTime, 30000);
+  }
+
+  function syncInputsToState() {
+    const rawStory = document.getElementById("storyInput").value;
+    const { clean, redacted } = redactText(rawStory);
+    document.getElementById("redactionBadge").style.display = redacted ? "inline-flex" : "none";
+    state.story = clean;
+    state.dontKnow = document.getElementById("dontKnowFlag").checked;
+    state.helperMode = document.getElementById("helperModeFlag").checked;
+    state.missingSmsAlert = document.getElementById("missingSmsFlag").checked;
+
+    const ext = extractFields(clean);
+    if (ext.amount && !document.getElementById("evAmount").value) document.getElementById("evAmount").value = ext.amount;
+    if (ext.utr && !document.getElementById("evUtr").value) document.getElementById("evUtr").value = ext.utr;
+    if (ext.upi && !document.getElementById("evUpi").value) document.getElementById("evUpi").value = ext.upi;
+    if (ext.phone && !document.getElementById("evPhone").value) document.getElementById("evPhone").value = ext.phone;
+
+    state.evidence.bankName = document.getElementById("evBankName").value.trim();
+    state.evidence.amount = document.getElementById("evAmount").value.trim();
+    state.evidence.utr = document.getElementById("evUtr").value.trim().replace(/\s+/g, "");
+    state.evidence.complaintRef = document.getElementById("evComplaintRef").value.trim();
+    state.evidence.upi = document.getElementById("evUpi").value.trim();
+    state.evidence.phone = document.getElementById("evPhone").value.trim();
+    state.evidence.date = document.getElementById("evDate").value || TODAY_ISO;
+    state.evidence.time = document.getElementById("evTime").value || "";
+    state.evidence.urls = ext.urls;
+    document.getElementById("evUrls").textContent = ext.urls.length ? ext.urls.join(" , ") : "None detected";
+
+    const issues = detectContradictions();
+    const cBox = document.getElementById("contradictionBox");
+    cBox.style.display = issues.length ? "block" : "none";
+    cBox.textContent = issues.join(" ");
+  }
+
+  function renderTxnList() {
+    const txnWrap = document.getElementById("txnListWrap");
+    txnWrap.textContent = "";
+    if (state.transactions.length) {
+      txnWrap.appendChild(el("div", "kv-label", `Logged Additional Transactions (${state.transactions.length})`));
+      state.transactions.forEach((t, idx) => {
+        const row = el("div", "kv", `#${idx + 1}: ${formatRupees(t.amount, "Amount?")} Â· UTR: ${t.utr || "N/A"} Â· Date: ${t.date || "-"} ${t.time || ""}`);
+        row.style.marginTop = "6px";
+        txnWrap.appendChild(row);
+      });
+    }
+  }
+
+  function renderPapersScreen() {
+    syncInputsToState();
+    const ev = state.evidence;
+    const issues = detectContradictions();
+
+    const qGrid = document.getElementById("qualityGrid");
+    qGrid.textContent = "";
+    const parsedAmt = parseAmount(ev.amount);
+    [
+      ["Transaction Amount", parsedAmt !== null ? `â‚¹${parsedAmt.toLocaleString("en-IN")}` : (state.dontKnow ? "Unknown" : "Missing")],
+      ["12-Digit UTR", /^\d{12}$/.test(ev.utr) ? ev.utr : "Pending / Missing"],
+      ["Incident Date & Time", `${ev.date || "Missing"} ${ev.time || "(time pending)"}`],
+      ["Bank Complaint Ref", ev.complaintRef || "Pending"],
+      ["Screenshot", ev.imageHash ? `Sanitized (${ev.imageHash})` : "None attached"],
+      ["Contradictions", issues.length ? `${issues.length} conflict(s)` : "None"]
+    ].forEach(([lbl, val]) => {
+      const box = el("div", "kv");
+      box.appendChild(el("div", "kv-label", lbl));
+      box.appendChild(el("div", "kv-val", val));
+      qGrid.appendChild(box);
+    });
+
+    const missing = parsedAmt === null || !/^\d{12}$/.test(ev.utr) || !ev.date;
+    const qBadge = document.getElementById("qualityStatusBadge");
+    qBadge.textContent = issues.length ? "Fix Conflicts" : (missing ? "Partial Details" : "Ready");
+    qBadge.className = "badge " + (issues.length ? "badge-red" : (missing ? "badge-warn" : "badge-green"));
+    document.getElementById("qualityNotes").textContent = "Missing fields stay blank/unknown â€” nothing is fabricated. Replace any [bracketed] placeholders before submitting.";
+
+    const safeForDraft = { ...state, evidence: { ...ev, amount: parsedAmt !== null ? String(parsedAmt) : "" } };
+    const draft = typeof BASE_GH.writeComplaint === "function"
+      ? BASE_GH.writeComplaint(safeForDraft, TODAY_ISO)
+      : { regimeBadge: "Offline Draft", rbiSummary: "Contact your bank and 1930.", bankLetter: "Draft unavailable.", portalText: "Report incident on cybercrime.gov.in." };
+
+    let letterText = draft.bankLetter;
+    if (ev.bankName) letterText = letterText.replace(/State Bank of India \(SBI\)|\[Bank Name\]/g, ev.bankName);
+    if (ev.complaintRef) letterText = letterText.replace("[Enter 1930 Ack Number]", ev.complaintRef);
+
+    document.getElementById("rbiRegimeBadge").textContent = draft.regimeBadge;
+    document.getElementById("rbiSummary").textContent = draft.rbiSummary;
+    document.getElementById("bankLetterBox").textContent = letterText;
+    document.getElementById("portalTextBox").textContent = draft.portalText;
+    document.getElementById("portalCharMeta").textContent = `Length: ${draft.portalText.length} / 1,500 chars (cybercrime.gov.in requires 200â€“1,500 chars, no # $ ^ *).`;
+  }
+
+  function renderTrailScreen() {
+    const pb = PLAYBOOKS[state.scamType] || PLAYBOOKS.upi_otp;
+    const parsedAmt = parseAmount(state.evidence.amount);
+    document.getElementById("svgAmount").textContent = parsedAmt !== null ? `â‚¹${parsedAmt.toLocaleString("en-IN")}` : "â‚¹ Amount";
+    document.getElementById("svgUpi").textContent = (state.evidence.upi || "suspect@upi").slice(0, 18);
+
+    const wWrap = document.getElementById("warningsWrap");
+    wWrap.textContent = "";
+    [...(state.customWarnings || []), ...(pb.warnings || [])].forEach(w => wWrap.appendChild(el("div", "warn-item", String(w))));
+  }
+
+  function renderCareScreen() {
+    const ev = state.evidence;
+    const pb = PLAYBOOKS[state.scamType] || PLAYBOOKS.upi_otp;
+    const doneSteps = pb.steps.filter((_, i) => state.checkedSteps[`${state.scamType}_${i}`]).map(s => `âœ“ ${s.title}`);
+    const remSteps = pb.steps.filter((_, i) => !state.checkedSteps[`${state.scamType}_${i}`]).map(s => `â€¢ ${s.title}`);
+    document.getElementById("completionSummaryBox").textContent = [
+      "GOLDENHOUR CASE SUMMARY (SAVED LOCALLY â€” NOT SUBMITTED EXTERNALLY)",
+      `Scenario: ${pb.name}`,
+      `Bank: ${ev.bankName || "Not set"} | Amount: ${formatRupees(ev.amount, "Unknown")}`,
+      `UTR: ${ev.utr || "Not set"} | Date/Time: ${ev.date || "-"} ${ev.time || ""}`,
+      `Bank Complaint Ref: ${ev.complaintRef || "Pending"}`,
+      `Helper Mode: ${state.helperMode ? "Yes (family/helper assisting)" : "No"}`,
+      "", `Completed (${doneSteps.length}/${pb.steps.length}):`, ...(doneSteps.length ? doneSteps : ["None checked yet"]),
+      "", `Remaining (${remSteps.length}):`, ...(remSteps.length ? remSteps : ["All steps checked"])
+    ].join("\n");
+
+    const waText = encodeURIComponent(`Hi, I need your help. Facing: ${pb.name} (${formatRupees(ev.amount, "amount pending")}). Following GoldenHour's 1930 & bank checklist (no OTPs/PINs included). Please call me.`);
+    document.getElementById("waShareBtn").href = `https://wa.me/?text=${waText}`;
+
+    const qWrap = document.getElementById("quizWrap");
+    qWrap.textContent = "";
+    (Array.isArray(BASE_GH.QUIZ_ITEMS) ? BASE_GH.QUIZ_ITEMS : []).forEach((item) => {
+      const box = el("div", "kv"); box.style.marginBottom = "10px";
+      box.appendChild(el("p", "", item.q));
+      const row = el("div", "btn-row"); row.style.marginTop = "8px";
+      const fb = el("div", "small"); fb.style.marginTop = "8px";
+      const bScam = el("button", "btn", "Scam"); bScam.type = "button";
+      const bGen = el("button", "btn", "Genuine"); bGen.type = "button";
+      bScam.onclick = () => { fb.textContent = (item.isScam ? "Correct â€” " : "Careful â€” ") + item.why; fb.style.color = item.isScam ? "#6EE7B7" : "#FDBA8C"; };
+      bGen.onclick = () => { fb.textContent = (!item.isScam ? "Correct â€” " : "Careful â€” ") + item.why; fb.style.color = !item.isScam ? "#6EE7B7" : "#FDBA8C"; };
+      row.appendChild(bScam); row.appendChild(bGen); box.appendChild(row); box.appendChild(fb);
+      qWrap.appendChild(box);
+    });
+    renderJudgePanel();
+  }
+
+  function renderJudgePanel() {
+    document.getElementById("judgeCard").style.display = IS_JUDGE ? "block" : "none";
+    if (!IS_JUDGE) return;
+    document.getElementById("judgeModeBadge").textContent = CONFIG.USE_DEMO_MODE ? "OFFLINE DEMO" : "LIVE AI + FALLBACK";
+    document.getElementById("judgeMatchInfo").textContent = `Current Playbook: ${state.scamType} | Confidence: ${state.confidence} | Matched Rules: ${state.matchedTriggers.length ? state.matchedTriggers.join(", ") : "None / Manual"}`;
+  }
+
+  function startAnalyzeFlow() {
+    syncInputsToState(); saveState();
+    if (CONFIG.USE_DEMO_MODE || navigator.onLine === false) { runOfflineAnalysisAndGo(); return; }
+    document.getElementById("aiPayloadPreview").textContent = JSON.stringify({ agent: uploadedImageBase64 ? "evidence" : "triage", story_redacted: state.story || "(empty)", image_attached: Boolean(uploadedImageBase64) }, null, 2);
+    document.getElementById("aiImageConsentWrap").style.display = uploadedImageBase64 ? "block" : "none";
+    document.getElementById("sendTextOnlyFlag").checked = false;
+    document.getElementById("aiConsentModal").classList.add("open");
+  }
+
+  function runOfflineAnalysisAndGo() {
+    const tri = runOfflineTriage(state.story || "upi fraud");
+    state.scamType = tri.scam_type; state.confidence = tri.confidence; state.matchedTriggers = tri.matched; state.customWarnings = [];
+    if (tri.isBenignAlert) showToast("Looks like a genuine bank safety alert â€” no scam action needed.");
+    saveState(); go("plan");
+  }
+
+  async function executeLiveAiCall() {
+    document.getElementById("aiConsentModal").classList.remove("open");
+    const includeImage = Boolean(uploadedImageBase64) && !document.getElementById("sendTextOnlyFlag").checked;
+    showToast("Analyzing with Gemini...");
+    try {
+      const res = await fetch(CONFIG.PROXY_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agent: includeImage ? "evidence" : "triage", story: state.story, imageBase64: includeImage ? uploadedImageBase64 : null, mimeType: "image/png" })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const ai = await res.json();
+      if (ai.scam_type && PLAYBOOKS[ai.scam_type]) state.scamType = ai.scam_type;
+      if (ai.extracted) {
+        if (ai.extracted.amount && !document.getElementById("evAmount").value) document.getElementById("evAmount").value = ai.extracted.amount;
+        if (ai.extracted.utr && !document.getElementById("evUtr").value) document.getElementById("evUtr").value = ai.extracted.utr;
+        if (ai.extracted.upi && !document.getElementById("evUpi").value) document.getElementById("evUpi").value = ai.extracted.upi;
+        if (ai.extracted.phone && !document.getElementById("evPhone").value) document.getElementById("evPhone").value = ai.extracted.phone;
+      }
+      state.customWarnings = Array.isArray(ai.ai_warnings) ? ai.ai_warnings.slice(0, 6).map(String) : [];
+      state.confidence = "high"; state.matchedTriggers = ["Gemini structured triage"];
+      syncInputsToState(); saveState(); go("plan");
+    } catch (e) {
+      showToast("AI unavailable â€” switched cleanly to offline rules.");
+      runOfflineAnalysisAndGo();
+    }
+  }
+
+  // Event Listeners (Zero inline onclicks)
+  document.getElementById("brandHomeBtn").addEventListener("click", () => go("home"));
+  document.getElementById("langSelect").addEventListener("change", (e) => setLanguage(e.target.value, true));
+  document.querySelectorAll("[data-pick-lang]").forEach(b => b.addEventListener("click", () => setLanguage(b.dataset.pickLang, true)));
+  document.getElementById("seniorBtn").addEventListener("click", () => {
+    state.senior = !state.senior;
+    document.body.classList.toggle("senior-mode", state.senior);
+    document.getElementById("seniorBtn").classList.toggle("pill-active", state.senior);
+    saveState();
+  });
+  document.getElementById("quickExitBtn").addEventListener("click", () => window.location.replace("https://www.google.com"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => go(b.dataset.screen)));
+
+  document.querySelectorAll("[data-triage]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const map = { live_call: "digital_arrest", money_lost: "upi_otp", pre_loss: "pre_loss", blackmail: "sextortion" };
+      state.scamType = map[btn.dataset.triage] || "upi_otp";
+      state.confidence = "high"; state.matchedTriggers = ["User triage: " + btn.dataset.triage];
+      saveState(); go("plan");
+    });
+  });
+
+  const jumpSel = document.getElementById("scenarioJumpSelect");
+  Object.keys(PLAYBOOKS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = PLAYBOOKS[k].name; jumpSel.appendChild(o); });
+  document.getElementById("scenarioJumpBtn").addEventListener("click", () => { state.scamType = jumpSel.value; state.confidence = "high"; state.matchedTriggers = ["Manual selection"]; saveState(); go("plan"); });
+  document.getElementById("openStoryBtn").addEventListener("click", () => go("story"));
+  document.getElementById("goToPapersBtn").addEventListener("click", () => go("papers"));
+  document.getElementById("goToTrailBtn").addEventListener("click", () => go("trail"));
+  document.getElementById("goToCareBtn").addEventListener("click", () => go("care"));
+
+  document.getElementById("runQuickCheckBtn").addEventListener("click", () => {
+    const res = checkBeforeYouPay(document.getElementById("quickCheckInput").value);
+    const out = document.getElementById("quickCheckResult");
+    if (!res) return showToast("Paste a message first to check.");
+    out.style.display = "block";
+    out.className = "alert-box " + (res.level === "danger" ? "alert-danger" : res.level === "safe" ? "alert-safe" : "alert-warn");
+    out.textContent = "";
+    out.appendChild(el("strong", "", res.title));
+    res.flags.forEach(f => out.appendChild(el("div", "small", "â€¢ " + f)));
+    out.appendChild(el("div", "small", "Action: " + res.doNot));
+  });
+
+  document.getElementById("toggleAllStepsBtn").addEventListener("click", (e) => {
+    const w = document.getElementById("checklistWrap");
+    const open = w.style.display === "block";
+    w.style.display = open ? "none" : "block";
+    e.target.textContent = open ? "Show All Steps" : "Hide All Steps";
+  });
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) return showToast("Read-aloud not supported in this browser.");
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = (LANG_PACK[state.lang] || LANG_PACK.en).speechLang;
+    u.rate = state.senior ? 0.82 : 0.95;
+    window.speechSynthesis.speak(u);
+  }
+  document.getElementById("readFocusBtn").addEventListener("click", () => speakText(document.getElementById("focusStepTitle").textContent + ". " + document.getElementById("focusStepWhy").textContent));
+  document.getElementById("readCallScriptBtn").addEventListener("click", () => speakText(document.getElementById("cheatCardText").textContent));
+  document.getElementById("stopVoiceBtn").addEventListener("click", () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); showToast("Voice stopped"); });
+
+  document.getElementById("toggleCallTimerBtn").addEventListener("click", (e) => {
+    if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; e.target.textContent = "Resume Call Timer"; return; }
+    e.target.textContent = "Pause Call Timer";
+    callTimerInterval = setInterval(() => {
+      callSeconds++;
+      document.getElementById("callTimerBadge").textContent = `Call Timer: ${String(Math.floor(callSeconds / 60)).padStart(2, "0")}:${String(callSeconds % 60).padStart(2, "0")}`;
+    }, 1000);
+  });
+  document.getElementById("postCallComplaintRef").addEventListener("input", (e) => {
+    state.evidence.complaintRef = e.target.value.trim();
+    document.getElementById("evComplaintRef").value = state.evidence.complaintRef;
+    scheduleAutosave();
+  });
+
+  document.getElementById("openUrgentBtn").addEventListener("click", () => document.getElementById("urgentModal").classList.add("open"));
+  document.getElementById("closeUrgentModalBtn").addEventListener("click", () => document.getElementById("urgentModal").classList.remove("open"));
+  document.querySelectorAll("[data-urgent]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const act = btn.dataset.urgent;
+      document.getElementById("urgentModal").classList.remove("open");
+      if (act === "called_again") { state.urgentBanner = "Scammer called again: Do NOT answer or negotiate. Screenshot the caller number and block it."; showToast("Block caller & keep evidence."); }
+      else if (act === "more_money") { state.urgentBanner = "Additional debit reported: Call 1930 & your bank immediately with the new UTR, and log it in Story."; go("story"); }
+      else if (act === "threats") { state.scamType = "digital_arrest"; state.urgentBanner = "Immediate safety prioritized: Hang up on any threat call. Call family or 112 / 14416."; go("plan"); }
+      else if (act === "account_locked") { state.scamType = "sim_swap"; state.urgentBanner = "SIM/Account lock detected: Call your telecom operator & bank from another phone immediately."; go("plan"); }
+      else if (act === "clear_override") { state.urgentBanner = ""; showToast("Urgent notice cleared."); }
+      saveState(); if (document.getElementById("screen-plan").classList.contains("active")) renderPlan();
+    });
+  });
+
+  ["storyInput", "evBankName", "evAmount", "evUtr", "evComplaintRef", "evUpi", "evPhone", "evDate", "evTime"].forEach(id => {
+    document.getElementById(id).addEventListener("input", scheduleAutosave);
+    document.getElementById(id).addEventListener("change", scheduleAutosave);
+  });
+  ["dontKnowFlag", "helperModeFlag", "missingSmsFlag"].forEach(id => document.getElementById(id).addEventListener("change", scheduleAutosave));
+
+  document.getElementById("addTxnBtn").addEventListener("click", () => {
+    syncInputsToState();
+    const { utr, amount, date, time } = state.evidence;
+    if (!utr && !amount) return showToast("Enter an amount or UTR first.");
+    const dBox = document.getElementById("duplicateBox");
+    if (utr && state.transactions.some(t => t.utr === utr)) {
+      dBox.style.display = "block"; dBox.textContent = `Duplicate UTR (${utr}) already logged. Verify before adding again.`; return;
+    }
+    dBox.style.display = "none";
+    state.transactions.push({ amount, utr, date, time });
+    saveState(); renderTxnList(); showToast("Transaction logged.");
+  });
+
+  document.getElementById("screenshotInput").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) return showToast("Upload a valid PNG, JPG, or WEBP under 10 MB.");
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = () => showToast("Invalid image file.");
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 1000 / img.width);
+        canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/png");
+        uploadedImageBase64 = dataUrl.split(",")[1] || "";
+        const hash = fastHash(uploadedImageBase64);
+        const dBox = document.getElementById("duplicateBox");
+        if (state.uploadedImageHashes.includes(hash) && state.evidence.imageHash !== hash) {
+          dBox.style.display = "block"; dBox.textContent = "Duplicate screenshot detected (matches an earlier upload). Kept for review.";
+        } else dBox.style.display = "none";
+        if (!state.uploadedImageHashes.includes(hash)) state.uploadedImageHashes.push(hash);
+        state.evidence.imageHash = hash; state.evidence.imageName = file.name;
+        document.getElementById("imgPreview").src = dataUrl;
+        document.getElementById("imgPreviewWrap").style.display = "block";
+        document.getElementById("imgMetaNote").textContent = `EXIF/GPS stripped Â· Fingerprint: ${hash}`;
+        saveState(); showToast("Screenshot sanitized locally.");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("micBtn").addEventListener("click", () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const st = document.getElementById("voiceStatus");
+    if (!SR) { st.textContent = "Voice dictation works best in Chrome/Edge. Please type above."; return; }
+    if (recognition) { recognition.stop(); recognition = null; document.getElementById("micBtn").textContent = "Speak Story"; st.textContent = "Dictation stopped."; return; }
+    recognition = new SR();
+    recognition.lang = (LANG_PACK[state.lang] || LANG_PACK.en).speechLang;
+    recognition.continuous = true;
+    recognition.onstart = () => { document.getElementById("micBtn").textContent = "Stop Listening"; st.textContent = "Listening..."; };
+    recognition.onresult = (ev) => { const box = document.getElementById("storyInput"); box.value = (box.value + " " + ev.results[ev.results.length - 1][0].transcript).trim(); scheduleAutosave(); };
+    recognition.onerror = () => { st.textContent = "Mic permission denied or unavailable."; };
+    recognition.start();
+  });
+
+  document.getElementById("analyzeBtn").addEventListener("click", startAnalyzeFlow);
+  document.getElementById("closeAiConsentBtn").addEventListener("click", () => document.getElementById("aiConsentModal").classList.remove("open"));
+  document.getElementById("confirmSendAiBtn").addEventListener("click", executeLiveAiCall);
+  document.getElementById("declineUseOfflineBtn").addEventListener("click", () => { document.getElementById("aiConsentModal").classList.remove("open"); runOfflineAnalysisAndGo(); });
+
+  function copyFrom(id) {
+    const txt = document.getElementById(id).textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast("Copied to clipboard")).catch(() => showToast("Copy manually"));
+    else showToast("Copy manually");
+  }
+  document.getElementById("copyCallScriptBtn").addEventListener("click", () => copyFrom("cheatCardText"));
+  document.getElementById("copyBankLetterBtn").addEventListener("click", () => copyFrom("bankLetterBox"));
+  document.getElementById("copyPortalTextBtn").addEventListener("click", () => copyFrom("portalTextBox"));
+  document.getElementById("copySummaryBtn").addEventListener("click", () => copyFrom("completionSummaryBox"));
+  document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    syncInputsToState();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = `goldenhour-case-${TODAY_ISO}.json`; a.click();
+    URL.revokeObjectURL(url); showToast("Case exported as JSON");
+  });
+  document.getElementById("importJsonInput").addEventListener("change", (e) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = (ev) => { try { state = migrateState(JSON.parse(ev.target.result)); populateInputsFromState(); saveState(); renderPapersScreen(); showToast("Case imported & validated"); } catch (err) { showToast("Invalid case JSON file."); } };
+    r.readAsText(file);
+  });
+
+  document.getElementById("wipeCaseBtn").addEventListener("click", () => {
+    if (!confirm("Wipe all saved GoldenHour case data from this browser?")) return;
+    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem("goldenhour_case_v2"); } catch (e) {}
+    uploadedImageBase64 = "";
+    state = defaultState(state.lang, state.senior); state.langPicked = true;
+    populateInputsFromState();
+    document.getElementById("imgPreview").removeAttribute("src");
+    document.getElementById("imgPreviewWrap").style.display = "none";
+    document.getElementById("screenshotInput").value = "";
+    document.getElementById("evUrls").textContent = "None detected";
+    document.getElementById("duplicateBox").style.display = "none";
+    document.getElementById("contradictionBox").style.display = "none";
+    updateSaveMeta(); showToast("Local case completely wiped.");
+    go("home");
+  });
+
+  document.getElementById("revealJudgeBtn").addEventListener("click", () => { IS_JUDGE = !IS_JUDGE; renderJudgePanel(); });
+  document.getElementById("toggleAiModeBtn").addEventListener("click", () => { CONFIG.USE_DEMO_MODE = !CONFIG.USE_DEMO_MODE; renderJudgePanel(); showToast(CONFIG.USE_DEMO_MODE ? "Offline Demo Mode" : "Live AI Mode (with Consent)"); });
+  document.querySelectorAll("[data-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.demo, c = BASE_GH.DEMO_CASES && BASE_GH.DEMO_CASES[key];
+      if (!c) return;
+      state.story = c.story;
+      state.evidence = { bankName: "SBI", amount: c.amount, utr: c.utr, complaintRef: "", upi: c.upi, phone: c.phone, date: TODAY_ISO, time: "08:15", urls: c.urls || [], imageHash: "", imageName: "" };
+      state.scamType = key; state.confidence = "high"; state.matchedTriggers = ["Judge Demo Case: " + key];
+      populateInputsFromState(); saveState(); go("plan"); showToast("Demo case loaded.");
+    });
+  });
+
+  document.getElementById("runSelfTestBtn").addEventListener("click", () => {
+    const tests = [
+      { input: "CBI officer on video call arrest warrant safe account", expect: "digital_arrest" },
+      { input: "Installed RTO challan.apk and money debited", expect: "malicious_apk" },
+      { input: "Asked me to install AnyDesk for refund", expect: "remote_access" },
+      { input: "482913 is your OTP. Bank will never ask. Do not share.", expectBenign: true },
+      { input: "Scan QR to receive money on OLX", expect: "qr_receive" }
+    ];
+    const out = document.getElementById("judgeTestOutput"); out.textContent = "";
+    const tbl = el("table", "judge-tbl");
+    const thead = document.createElement("tr");
+    ["Test Input", "Expected", "Result", "Status"].forEach(h => thead.appendChild(el("th", "", h)));
+    tbl.appendChild(thead);
+    let pass = 0;
+    tests.forEach(t => {
+      const r = runOfflineTriage(t.input);
+      const ok = t.expectBenign ? r.isBenignAlert : r.scam_type === t.expect;
+      if (ok) pass++;
+      const tr = document.createElement("tr");
+      tr.appendChild(el("td", "", t.input.slice(0, 38) + "..."));
+      tr.appendChild(el("td", "", t.expectBenign ? "Benign Alert" : t.expect));
+      tr.appendChild(el("td", "", t.expectBenign ? (r.isBenignAlert ? "Benign Alert" : r.scam_type) : r.scam_type));
+      tr.appendChild(el("td", "", ok ? "PASS" : "FAIL"));
+      tbl.appendChild(tr);
+    });
+    out.appendChild(el("div", "small", `Offline Triage Accuracy: ${pass}/${tests.length} passed`));
+    out.appendChild(tbl);
+  });
+
+  function populateInputsFromState() {
+    document.getElementById("storyInput").value = state.story || "";
+    document.getElementById("evBankName").value = state.evidence.bankName || "";
+    document.getElementById("evAmount").value = state.evidence.amount || "";
+    document.getElementById("evUtr").value = state.evidence.utr || "";
+    document.getElementById("evComplaintRef").value = state.evidence.complaintRef || "";
+    document.getElementById("evUpi").value = state.evidence.upi || "";
+    document.getElementById("evPhone").value = state.evidence.phone || "";
+    document.getElementById("evDate").value = state.evidence.date || TODAY_ISO;
+    document.getElementById("evTime").value = state.evidence.time || "";
+    document.getElementById("dontKnowFlag").checked = Boolean(state.dontKnow);
+    document.getElementById("helperModeFlag").checked = Boolean(state.helperMode);
+    document.getElementById("missingSmsFlag").checked = Boolean(state.missingSmsAlert);
+  }
+
+  loadState();
+  populateInputsFromState();
+  setLanguage(state.lang, state.langPicked);
+  if (!state.langPicked) document.getElementById("firstLangCard").style.display = "block";
+  if (state.senior) { document.body.classList.add("senior-mode"); document.getElementById("seniorBtn").classList.add("pill-active"); }
+  updateSaveMeta();
+  window.addEventListener("online", updateSaveMeta);
+  window.addEventListener("offline", updateSaveMeta);
+
+  const sharedText = [URL_PARAMS.get("title"), URL_PARAMS.get("text"), URL_PARAMS.get("url")].filter(Boolean).join(" ").trim();
+  if (sharedText) {
+    document.getElementById("quickCheckInput").value = sharedText;
+    document.getElementById("runQuickCheckBtn").click();
+    showToast("Shared message checked automatically.");
+  }
+
+  if ("serviceWorker" in navigator && !IS_FILE_PROTOCOL) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
