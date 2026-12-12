@@ -173,7 +173,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Block sensitive files from ever being served
   const reqPath = url.pathname === "/" ? "/index.html" : url.pathname;
   const normalized = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, "");
   const baseName = path.basename(normalized);
@@ -206,3 +205,12 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, {
       ...SECURITY_HEADERS,
       "Content-Type": contentType,
+      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600"
+    });
+    fs.createReadStream(filePath).pipe(res);
+  });
+});
+
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`GoldenHour server running on port ${PORT}`);
+});
