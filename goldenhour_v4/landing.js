@@ -10,10 +10,9 @@
 
   // ------------------------------------------------------------ EDIT YOUR TEAM HERE
   var TEAM = [
-    { n: "Teammate One", r: "Design and Frontend Lead", kind: "human" },
-    { n: "Teammate Two", r: "AI Agents and Prompts", kind: "human" },
-    { n: "Teammate Three", r: "Playbooks and Source Checks", kind: "human" },
-    { n: "Teammate Four", r: "Trail Map, Demo and Pitch", kind: "human" },
+    { n: "N S Mohit", r: "Design and Frontend Lead", kind: "human" },
+    { n: "Mohammed Junaid", r: "AI Agents and Prompts", kind: "human" },
+    { n: "Prasanna M Jadhav", r: "Playbooks and Source Checks", kind: "human" },
     { n: "Triage Agent", r: "Gemini-assisted, rules fallback", kind: "ai" },
     { n: "Evidence Reader", r: "Vision with local sanitizer", kind: "ai" }
   ];
