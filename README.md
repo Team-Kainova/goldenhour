@@ -64,3 +64,9 @@ GoldenHour was security-tested across **6 suites (231 checks, 0 failures)** (see
 │   └── gemini.js         # Hardened Netlify serverless function for Gemini API
 ├── SECURITY_REPORT.md    # Full security audit & test results (231 checks)
 └── PASTE_GUIDE.md        # Deployment file placement checklist
+
+
+## Disclaimer
+
+**GoldenHour provides guidance, not legal advice.** It is an independent, free project and is not affiliated with the Reserve Bank of India (RBI), the Government of India, police, I4C/NCRP, or any bank. Always verify steps with your bank and [cybercrime.gov.in](https://cybercrime.gov.in).  
+**National Cyber Fraud Helpline:** `1930` · **Emergency:** `112` · **Tele-MANAS Mental Health Support:** `14416`
